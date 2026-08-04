@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOOP LEGEND — Ta carrière NBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080a;
+  --bg2:#101318;
+  --card:#161b21;
+  --card2:#1d242c;
+  --line:#272f38;
+  --orange:#ff5e0e;
+  --orange2:#ff9248;
+  --gold:#ffd166;
+  --text:#f5f2ec;
+  --sub:#98a1ab;
+  --good:#31d68a;
+  --bad:#ff4757;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:radial-gradient(circle at 20% -10%, #241206 0%, var(--bg) 45%), var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+#app{
+  width:100%;
+  max-width:520px;
+  min-height:100vh;
+  background:var(--bg2);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 0 60px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.court-lines{
+  position:absolute; inset:0; pointer-events:none; opacity:.045;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 38px, var(--orange) 38px 39px),
+    repeating-linear-gradient(90deg, transparent 0 38px, var(--orange) 38px 39px);
+}
+.seam{ position:absolute; pointer-events:none; opacity:.10; }
+.screen{ padding:26px 20px 26px; display:none; flex-direction:column; gap:14px; flex:1; justify-content:center; position:relative; z-index:1; animation:fade .35s ease; }
+.screen.active{display:flex;}
+@keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+.eyebrow{ font-family:'Oswald',sans-serif; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:var(--orange2); font-weight:600; }
+h1.display{ font-family:'Anton',sans-serif; font-weight:400; letter-spacing:1px; text-transform:uppercase; font-size:40px; line-height:1; color:var(--text); }
+h2.display{ font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; font-size:26px; letter-spacing:.5px; }
+h3.display{ font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; font-size:18px; letter-spacing:.5px; color:var(--orange2);}
+p{ color:var(--sub); font-size:14.5px; line-height:1.5; }
+.spacer{flex:1;}
+
+/* HOME */
+#screen-home{ justify-content:center; align-items:center; text-align:center; gap:8px; padding-top:60px;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255,94,14,.38), transparent 55%),
+    linear-gradient(180deg, #180d04 0%, var(--bg2) 55%);
+}
+.lang-toggle{ position:absolute; top:16px; right:16px; z-index:5; }
+.lang-btn{ background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--sub); font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:1px; padding:6px 10px; border-radius:20px; cursor:pointer; }
+.lang-menu{ position:absolute; top:38px; right:0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px; display:none; flex-direction:column; min-width:110px; box-shadow:0 10px 24px rgba(0,0,0,.4); }
+.lang-menu.open{display:flex;}
+.lang-menu button{ background:none; border:none; color:var(--text); text-align:left; padding:8px 10px; border-radius:6px; font-family:'Inter',sans-serif; font-size:13px; cursor:pointer; }
+.lang-menu button:hover{ background:var(--card2); }
+
+.logo-ball{
+  width:78px; height:78px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--orange2), var(--orange) 60%, #b8420a 100%);
+  position:relative; margin-bottom:6px;
+  box-shadow:0 10px 30px rgba(255,94,14,.4);
+  animation:bounce 2.2s ease-in-out infinite;
+}
+@keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+.logo-ball::before{content:"";position:absolute;inset:0;border-left:2px solid #6e2703; border-right:2px solid #6e2703; border-radius:50% / 20%;}
+h1.brand{ font-family:'Anton',sans-serif; font-size:44px; letter-spacing:2px; text-transform:uppercase;
+  background:linear-gradient(180deg, #fff, var(--orange2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.tagline{ font-family:'Oswald',sans-serif; color:var(--sub); letter-spacing:2px; text-transform:uppercase; font-size:11.5px; margin-bottom:6px;}
+.pitch{ max-width:320px; margin-bottom:16px; }
+
+.btn{
+  border:none; cursor:pointer; font-family:'Oswald',sans-serif; letter-spacing:1px; text-transform:uppercase;
+  font-weight:600; font-size:15px; padding:16px 20px; border-radius:14px; width:100%;
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{ background:linear-gradient(180deg, var(--orange2), var(--orange)); color:#1a0a00; box-shadow:0 8px 24px rgba(255,94,14,.35);}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-gold{ background:linear-gradient(180deg, #ffe08a, var(--gold)); color:#241600; box-shadow:0 8px 24px rgba(255,209,102,.3);}
+.btn-ghost{ background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.22); }
+.btn-ghost:hover{ color:var(--text); border-color:var(--orange); }
+.btn-stack{display:flex; flex-direction:column; gap:12px; width:100%; max-width:300px;}
+.btn-sub{ display:block; font-size:10px; opacity:.75; text-transform:none; letter-spacing:0; font-family:'Inter',sans-serif; margin-top:3px; font-weight:400;}
+
+/* STEP HEADER */
+.progress{ display:flex; gap:5px; margin-bottom:14px;}
+.progress i{ flex:1; height:4px; border-radius:3px; background:var(--line);}
+.progress i.done{ background:var(--orange);}
+
+/* CHOICE CARDS */
+.choices{ display:flex; flex-direction:column; gap:11px; }
+.choices-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.choice{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 17px;
+  cursor:pointer; display:flex; flex-direction:column; gap:3px; text-align:left;
+  transition:border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.choice:hover{ border-color:var(--orange); background:var(--card2); }
+.choice:active{ transform:scale(.98); }
+.choice b{ font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:.3px; font-weight:600; }
+.choice span{ color:var(--sub); font-size:12.5px; }
+.choice.compact{ padding:13px 14px; }
+.flag{ font-size:20px; margin-right:6px; }
+.team-dot{ width:11px; height:11px; border-radius:50%; display:inline-block; margin-right:4px; border:1px solid rgba(255,255,255,.2); }
+
+.dice-row{ display:flex; justify-content:center; margin-top:2px; }
+.dice-btn{ background:none; border:1px dashed var(--line); color:var(--sub); font-size:12px; padding:8px 14px; border-radius:20px; cursor:pointer; font-family:'Inter',sans-serif; display:flex; align-items:center; gap:6px; }
+.dice-btn:hover{ color:var(--orange2); border-color:var(--orange2); }
+
+/* HUD */
+.hud{ display:flex; flex-direction:column; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:16px;}
+.hud-top{ display:flex; align-items:center; gap:12px; width:100%; }
+.hud .avatar{ width:44px; height:44px; border-radius:50%; background:linear-gradient(160deg,var(--orange2),var(--orange)); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:'Anton',sans-serif; font-size:16px; color:#1a0a00;}
+.hud .info{flex:1; min-width:0;}
+.hud .info b{display:block; font-family:'Oswald',sans-serif; font-size:14.5px;}
+.hud .info span{font-size:11.5px; color:var(--sub);}
+.hud .age{ font-family:'Anton',sans-serif; font-size:20px; color:var(--orange2); text-align:right;}
+.hud .age small{display:block; font-family:'Inter',sans-serif; font-size:9.5px; color:var(--sub); font-weight:600; letter-spacing:1px;}
+.hud-bars{ display:flex; gap:14px; width:100%; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.hud-bar-item{ flex:1; min-width:0; }
+.hud-bar-label{ display:flex; justify-content:space-between; font-size:9.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--sub); margin-bottom:4px; font-family:'Oswald',sans-serif; }
+.hud-bar-label b{ color:var(--text); font-weight:600; }
+.hud-bar-track{ height:5px; border-radius:4px; background:var(--card2); overflow:hidden; }
+.hud-bar-fill{ height:100%; border-radius:4px; transition:width .3s ease; }
+
+/* PLAYER CARD (FIFA-style) */
+.player-card{ display:flex; align-items:center; justify-content:center; gap:16px; padding:12px; border-radius:14px; margin-bottom:12px; position:relative; overflow:hidden; }
+.player-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,.05)); }
+.pc-ovr,.pc-pos{ display:flex; flex-direction:column; align-items:center; color:#fff; font-family:'Anton',sans-serif; position:relative; z-index:1; min-width:32px;}
+.pc-ovr span,.pc-pos span{ font-size:22px; line-height:1; text-shadow:0 2px 6px rgba(0,0,0,.4);}
+.pc-ovr b,.pc-pos b{ font-size:8.5px; letter-spacing:1.5px; opacity:.85; font-family:'Oswald',sans-serif; font-weight:600; margin-top:2px;}
+.pc-face{ width:58px; height:58px; border-radius:50%; background:rgba(255,255,255,.15); border:2px solid rgba(255,255,255,.55); flex-shrink:0; position:relative; z-index:1; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.3);}
+
+/* MATCH SCOREBOARD */
+.match-scoreboard{ display:none; align-items:center; justify-content:space-between; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:2px; }
+.ms-team{ display:flex; flex-direction:column; align-items:center; min-width:70px; }
+.ms-team span{ font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--sub); font-family:'Oswald',sans-serif; }
+.ms-team b{ font-family:'Anton',sans-serif; font-size:24px; color:var(--text); }
+.ms-mid{ font-size:10.5px; color:var(--orange2); text-transform:uppercase; letter-spacing:.5px; font-family:'Oswald',sans-serif; font-weight:600; }
+
+/* DRAFT SUSPENSE + JERSEY REVEAL */
+.countdown-num{ font-family:'Anton',sans-serif; font-size:110px; color:var(--orange2); text-shadow:0 0 40px rgba(255,146,72,.5); animation:pulse .8s ease; }
+@keyframes pulse{ 0%{transform:scale(.6); opacity:0;} 40%{transform:scale(1.15); opacity:1;} 100%{transform:scale(1); opacity:1;} }
+.jersey-banner{ width:100%; border-radius:16px; padding:22px; display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; overflow:hidden; }
+.jersey-banner::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.4)); }
+.jersey-face{ width:88px; height:88px; border-radius:50%; background:rgba(255,255,255,.15); border:3px solid rgba(255,255,255,.6); position:relative; z-index:1; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.35);}
+
+/* CONFETTI */
+.confetti-layer{ position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden; }
+.confetti-piece{ position:absolute; top:-10%; width:8px; height:14px; opacity:.95; animation:confettiFall linear forwards; }
+@keyframes confettiFall{ to{ top:110%; transform:rotate(720deg); } }
+@keyframes simPulse{ 0%,100%{opacity:.3; transform:scale(.8);} 50%{opacity:1; transform:scale(1.2);} }
+
+/* GLOBAL BACK-TO-HOME BUTTON */
+.back-home-btn{ position:fixed; bottom:14px; left:50%; transform:translateX(-50%); z-index:40;
+  background:rgba(16,19,24,.85); border:1px solid var(--line); color:var(--sub);
+  font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:.5px; padding:6px 14px; border-radius:20px;
+  cursor:pointer; backdrop-filter:blur(8px); transition:color .15s, border-color .15s; }
+.back-home-btn:hover{ color:var(--orange2); border-color:var(--orange2); }
+
+.card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+.stat-row{ display:flex; gap:10px; }
+.stat-box{ flex:1; background:var(--card2); border-radius:12px; padding:12px 8px; text-align:center; border:1px solid var(--line);}
+.stat-box b{ display:block; font-family:'Anton',sans-serif; font-size:21px; color:var(--orange2);}
+.stat-box span{ font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:var(--sub); }
+
+.badge{ display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:20px; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.3px; text-transform:uppercase; font-weight:600;}
+.badge.pos{ background:rgba(49,214,138,.12); color:var(--good); border:1px solid rgba(49,214,138,.35); }
+.badge.neg{ background:rgba(255,71,87,.12); color:var(--bad); border:1px solid rgba(255,71,87,.35); }
+.badge.neu{ background:rgba(255,207,77,.12); color:var(--gold); border:1px solid rgba(255,207,77,.35); }
+
+.trophy-list{ display:flex; flex-direction:column; gap:8px; }
+.trophy-item{ display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+.trophy-item .ic{ font-size:18px; }
+.trophy-item b{ font-family:'Oswald',sans-serif; font-size:13px; font-weight:600;}
+.trophy-item span{ font-size:10.5px; color:var(--sub); }
+
+.season-quote{ font-style:italic; color:var(--text); font-size:14px; border-left:3px solid var(--orange); padding-left:12px; }
+
+.pill{ display:inline-block; background:var(--card2); border:1px solid var(--line); color:var(--sub); font-size:11px; padding:4px 10px; border-radius:20px; font-family:'Oswald',sans-serif; letter-spacing:.5px; text-transform:uppercase;}
+
+.scrollzone{ overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; padding-right:2px; }
+.scrollzone::-webkit-scrollbar{width:4px;}
+.scrollzone::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+.rating-big{ display:flex; align-items:baseline; gap:6px; justify-content:center; }
+.rating-big b{ font-family:'Anton',sans-serif; font-size:52px; color:var(--gold); }
+.rating-big span{ color:var(--sub); font-size:15px; }
+
+.footer-fixed{ position:sticky; bottom:0; padding-top:8px; background:linear-gradient(0deg, var(--bg2) 60%, transparent); }
+
+/* EFFECT SCREEN */
+#screen-effect{ justify-content:flex-start; gap:16px; }
+.effect-banner{ border-radius:16px; padding:18px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.effect-banner.pos{ background:linear-gradient(180deg, rgba(49,214,138,.16), rgba(49,214,138,.04)); border:1px solid rgba(49,214,138,.35); }
+.effect-banner.neg{ background:linear-gradient(180deg, rgba(255,71,87,.16), rgba(255,71,87,.04)); border:1px solid rgba(255,71,87,.35); }
+.effect-banner.neu{ background:linear-gradient(180deg, rgba(255,207,77,.16), rgba(255,207,77,.04)); border:1px solid rgba(255,207,77,.35); }
+.effect-icon{ font-size:38px; }
+.effect-headline{ font-family:'Anton',sans-serif; font-size:20px; text-transform:uppercase; letter-spacing:.5px; }
+.effect-sub{ color:var(--sub); font-size:13.5px; }
+.badges-grid{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.mini-scoreboard{ display:flex; gap:8px; }
+.mini-stat{ flex:1; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:9px 4px; text-align:center; }
+.mini-stat b{ display:block; font-family:'Anton',sans-serif; font-size:16px; }
+.mini-stat span{ font-size:9px; text-transform:uppercase; color:var(--sub); letter-spacing:.5px; }
+
+/* SHARE MODAL */
+.modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+.modal-overlay.open{ display:flex; }
+.modal-sheet{ background:var(--card); border:1px solid var(--line); border-radius:20px 20px 0 0; padding:22px 20px 30px; width:100%; max-width:520px; display:flex; flex-direction:column; gap:14px; }
+.share-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.share-btn{ display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:13px 14px; cursor:pointer; color:var(--text); font-family:'Oswald',sans-serif; font-size:13px; font-weight:600; }
+.share-btn:hover{ border-color:var(--orange); }
+.share-ic{ font-size:18px; }
+
+/* ── SLOT PICKER ── */
+.slot-grid{ display:flex; flex-direction:column; gap:12px; width:100%; }
+.slot-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px;
+  cursor:pointer; display:flex; align-items:center; gap:14px; transition:border-color .15s, background .15s; }
+.slot-card:hover{ border-color:var(--orange); background:var(--card2); }
+.slot-card:active{ transform:scale(.98); }
+.slot-num{ width:36px; height:36px; border-radius:50%; background:var(--card2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-family:'Anton',sans-serif; font-size:16px; color:var(--orange2); flex-shrink:0; }
+.slot-info{ flex:1; min-width:0; }
+.slot-info b{ display:block; font-family:'Oswald',sans-serif; font-size:14.5px; }
+.slot-info span{ font-size:11.5px; color:var(--sub); }
+.slot-empty{ color:var(--sub); font-style:italic; }
+.slot-card.occupied{ border-color:rgba(255,146,72,.3); }
+
+/* ── BADGE CABINET ── */
+.badge-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.badge-tile{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 8px;
+  text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.badge-tile.earned{ border-color:var(--gold); background:rgba(255,209,102,.07); }
+.badge-tile.locked{ opacity:.35; filter:grayscale(.8); }
+.badge-tile .b-ic{ font-size:26px; }
+.badge-tile .b-name{ font-family:'Oswald',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.3px; line-height:1.2; }
+.badge-tile .b-tier{ font-size:9px; text-transform:uppercase; letter-spacing:.8px; margin-top:2px; }
+.tier-bronze .b-tier{ color:#cd7f32; }
+.tier-silver .b-tier{ color:#b0b8c1; }
+.tier-gold .b-tier{ color:var(--gold); }
+.tier-legend .b-tier{ color:#e040fb; }
+.badge-earned-toast{ position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:200;
+  background:linear-gradient(135deg,#241600,#3a2100); border:1px solid var(--gold); border-radius:14px;
+  padding:12px 20px; display:flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,.5);
+  animation:toastIn .4s ease; white-space:nowrap; pointer-events:none; }
+@keyframes toastIn{ from{opacity:0;transform:translate(-50%,-16px);} to{opacity:1;transform:translate(-50%,0);} }
+.badge-earned-toast .b-ic{ font-size:22px; }
+.badge-earned-toast b{ font-family:'Oswald',sans-serif; font-size:13px; font-weight:600; color:var(--gold); }
+.badge-earned-toast span{ font-size:11px; color:var(--sub); }
+
+/* ── LEADERBOARD ── */
+.lb-row{ display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--line); }
+.lb-rank{ font-family:'Anton',sans-serif; font-size:18px; min-width:28px; text-align:center; }
+.lb-rank.r1{ color:var(--gold); }
+.lb-rank.r2{ color:#b0b8c1; }
+.lb-rank.r3{ color:#cd7f32; }
+.lb-info{ flex:1; }
+.lb-info b{ display:block; font-family:'Oswald',sans-serif; font-size:13.5px; }
+.lb-info span{ font-size:11px; color:var(--sub); }
+.lb-score{ font-family:'Anton',sans-serif; font-size:18px; color:var(--orange2); }
+.lb-mine{ border-color:var(--orange); background:rgba(255,94,14,.08); }
+
+/* ── DAILY SCORE ── */
+.score-big{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+.score-big .pts{ font-family:'Anton',sans-serif; font-size:76px; color:var(--orange2); line-height:1; }
+.score-big .pts-label{ font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--sub); }
+input.name-input{ background:var(--card); border:1px solid var(--line); color:var(--text); padding:14px 16px;
+  border-radius:14px; font-size:16px; font-family:'Oswald',sans-serif; width:100%; outline:none; }
+input.name-input:focus{ border-color:var(--orange); }
+</style>
+</head>
+<body>
+<div id="app">
+<div class="court-lines"></div>
+<div class="confetti-layer" id="confetti-layer"></div>
+<button class="back-home-btn" id="back-home-btn" onclick="goHomeFromAnywhere()" style="display:none;">↩ Menu</button>
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <div class="lang-toggle">
+    <button class="lang-btn" onclick="toggleLangMenu()">FR</button>
+    <div class="lang-menu" id="lang-menu">
+      <button onclick="setLang('fr')">🇫🇷 Français</button>
+      <button onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="logo-ball"></div>
+  <h1 class="brand">HOOP LEGEND</h1>
+  <div class="tagline" data-i18n="home_tagline">Deviens une légende de la NBA</div>
+  <p class="pitch" data-i18n="home_pitch">Crée ton joueur, vis une carrière complète de 18 à 42 ans, et écris ta propre histoire, match après match, décision après décision.</p>
+  <div class="btn-stack">
+    <button class="btn btn-primary" onclick="openSlotPicker('new')">
+      <span data-i18n="home_new">🏀 Nouvelle carrière</span>
+    </button>
+    <button class="btn btn-gold" onclick="startDailyCareer()">
+      <span data-i18n="home_daily">🔥 Carrière du jour</span>
+      <span class="btn-sub" id="home-daily-lb-hint" data-i18n="home_daily_sub">Le même défi pour tout le monde aujourd'hui</span>
+    </button>
+    <button class="btn btn-ghost" id="btn-continue" onclick="openSlotPicker('continue')"><span data-i18n="home_continue">Continuer ma carrière</span></button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-badge-cabinet')">🎖️ <span data-i18n="home_badges">Ma vitrine</span></button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-rules')"><span data-i18n="home_rules">Comment jouer ?</span></button>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="screen" id="screen-rules">
+  <div class="eyebrow" data-i18n="rules_eyebrow">Le concept</div>
+  <h2 class="display" data-i18n="rules_title">Comment jouer</h2>
+  <p data-i18n="rules_p1">Tu crées un joueur depuis zéro : pays, poste, personnalité, agent. Deux choix de pré-draft détermineront au hasard la franchise NBA qui te sélectionne — exactement comme une vraie draft.</p>
+  <p data-i18n="rules_p2">Ta carrière dure de 18 à 42 ans. Chaque saison, 1 à 2 dilemmes viennent bousculer ton parcours. Si ton équipe se qualifie, tu vis aussi les playoffs tour par tour.</p>
+  <p data-i18n="rules_p3">À la fin de chaque saison : résumé complet (points, passes, contres, note). À 42 ans, un bilan de carrière entier t'attend, prêt à être partagé.</p>
+  <div class="spacer"></div>
+  <button class="btn btn-primary" onclick="showScreen('screen-home')" data-i18n="btn_back">Retour</button>
+</div>
+
+<!-- CREATION: COUNTRY -->
+<div class="screen" id="screen-country">
+  <div class="progress"><i class="done"></i><i></i><i></i><i></i></div>
+  <div class="eyebrow" data-i18n="step1">Étape 1 / 5</div>
+  <h2 class="display" data-i18n="country_title">Ton pays d'origine</h2>
+  <p data-i18n="country_sub">D'où viens-tu avant de tenter ta chance en NBA ?</p>
+  <div class="choices-grid" id="country-choices"></div>
+  <div class="dice-row"><button class="dice-btn" onclick="randomPickCountry()">🎲 <span data-i18n="dice">Aléatoire</span></button></div>
+</div>
+
+<!-- CREATION: POSITION -->
+<div class="screen" id="screen-position">
+  <div class="progress"><i class="done"></i><i class="done"></i><i></i><i></i></div>
+  <div class="eyebrow" data-i18n="step2">Étape 2 / 5</div>
+  <h2 class="display" data-i18n="position_title">Ton poste</h2>
+  <p data-i18n="position_sub">Chaque poste a ses propres forces sur le terrain.</p>
+  <div class="choices" id="position-choices"></div>
+  <div class="dice-row"><button class="dice-btn" onclick="randomPickPosition()">🎲 <span data-i18n="dice">Aléatoire</span></button></div>
+</div>
+
+<!-- CREATION: PERSONALITY -->
+<div class="screen" id="screen-personality">
+  <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div>
+  <div class="eyebrow" data-i18n="step3">Étape 3 / 5</div>
+  <h2 class="display" data-i18n="personality_title">Ta personnalité</h2>
+  <p data-i18n="personality_sub">Elle influencera durablement ton style de carrière.</p>
+  <div class="choices" id="personality-choices"></div>
+  <div class="dice-row"><button class="dice-btn" onclick="randomPickPersonality()">🎲 <span data-i18n="dice">Aléatoire</span></button></div>
+</div>
+
+<!-- CREATION: PREDRAFT Q1 -->
+<div class="screen" id="screen-predraft1">
+  <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+  <div class="eyebrow" data-i18n="predraft1_eyebrow">Pré-draft — Question 1</div>
+  <h2 class="display" id="predraft1-title"></h2>
+  <p id="predraft1-sub"></p>
+  <div class="choices" id="predraft1-choices"></div>
+  <div class="dice-row"><button class="dice-btn" onclick="randomPickPredraft1()">🎲 <span data-i18n="dice">Aléatoire</span></button></div>
+</div>
+
+<!-- CREATION: PREDRAFT Q2 -->
+<div class="screen" id="screen-predraft2">
+  <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+  <div class="eyebrow" data-i18n="predraft2_eyebrow">Pré-draft — Question 2</div>
+  <h2 class="display" id="predraft2-title"></h2>
+  <p id="predraft2-sub"></p>
+  <div class="choices" id="predraft2-choices"></div>
+  <div class="dice-row"><button class="dice-btn" onclick="randomPickPredraft2()">🎲 <span data-i18n="dice">Aléatoire</span></button></div>
+</div>
+
+<!-- DAILY SUMMARY -->
+<div class="screen" id="screen-daily-summary">
+  <div class="eyebrow" data-i18n="daily_eyebrow">Défi du jour</div>
+  <h2 class="display" style="font-size:24px;" data-i18n="daily_title">Ton profil du jour</h2>
+  <p data-i18n="daily_sub">Ce profil est identique pour tous les joueurs aujourd'hui. À toi de faire la différence avec tes choix.</p>
+  <div class="card" id="daily-recap"></div>
+  <div class="spacer"></div>
+  <button class="btn btn-gold" onclick="resolveDraftAndReveal()" data-i18n="daily_start">Découvrir ma franchise</button>
+</div>
+
+<!-- DRAFT SUSPENSE -->
+<div class="screen" id="screen-draft-suspense" style="justify-content:center; align-items:center; text-align:center;">
+  <div class="eyebrow" data-i18n="draft_suspense_eyebrow">La franchise va t'annoncer...</div>
+  <div class="countdown-num" id="draft-countdown-num">3</div>
+</div>
+
+<!-- DRAFT REVEAL -->
+<div class="screen" id="screen-draft-reveal" style="justify-content:center; align-items:center; text-align:center;">
+  <div class="eyebrow" data-i18n="draft_eyebrow">Draft Night</div>
+  <h2 class="display" style="font-size:22px;" data-i18n="draft_title">La franchise t'annonce...</h2>
+  <div class="jersey-banner" id="draft-jersey-banner">
+    <div class="jersey-face" id="draft-face"></div>
+  </div>
+  <div class="card" style="width:100%; margin-top:0;">
+    <div style="font-size:13px; color:var(--sub); text-transform:uppercase; letter-spacing:2px; font-family:'Oswald',sans-serif;" data-i18n="draft_selected_by">Tu es sélectionné par</div>
+    <h1 class="display" id="draft-team-name" style="font-size:42px; color:var(--orange2); margin:8px 0;"></h1>
+    <p id="draft-team-flavor"></p>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-primary" onclick="beginCareerLoop()"><span data-i18n="draft_start">Commencer ma carrière (18 ans)</span></button>
+</div>
+
+<!-- SEASON SIMULATION INTERSTITIAL -->
+<div class="screen" id="screen-sim" style="justify-content:center; align-items:center; text-align:center; gap:18px;">
+  <div style="font-size:44px;" id="sim-icon">🏀</div>
+  <div class="eyebrow" id="sim-eyebrow">Saison en cours</div>
+  <h2 class="display" id="sim-title" style="font-size:22px;"></h2>
+  <div style="display:flex; gap:8px; justify-content:center; margin-top:6px;">
+    <div class="sim-dot" style="width:10px;height:10px;border-radius:50%;background:var(--orange2);animation:simPulse 1.2s .0s infinite ease-in-out;"></div>
+    <div class="sim-dot" style="width:10px;height:10px;border-radius:50%;background:var(--orange2);animation:simPulse 1.2s .2s infinite ease-in-out;"></div>
+    <div class="sim-dot" style="width:10px;height:10px;border-radius:50%;background:var(--orange2);animation:simPulse 1.2s .4s infinite ease-in-out;"></div>
+  </div>
+  <p id="sim-subtitle" style="font-size:13px;"></p>
+</div>
+
+<!-- MATCH INTRO -->
+<div class="screen" id="screen-match-intro" style="justify-content:center; align-items:center; text-align:center;">
+  <div class="eyebrow" id="match-intro-eyebrow">Match important</div>
+  <h2 class="display" id="match-intro-title" style="font-size:26px;"></h2>
+  <p id="match-intro-sub"></p>
+  <div class="spacer"></div>
+  <button class="btn btn-primary" onclick="beginMatchStages()" data-i18n="match_start">C'est parti</button>
+</div>
+
+<!-- SEASON DILEMMA -->
+<div class="screen" id="screen-dilemma">
+  <div class="match-scoreboard" id="match-scoreboard-dilemma"></div>
+  <div class="hud" id="dilemma-hud"></div>
+  <div class="pill" id="dilemma-tag">Dilemme</div>
+  <h2 class="display" id="dilemma-title" style="font-size:23px;"></h2>
+  <p id="dilemma-text"></p>
+  <div class="choices" id="dilemma-choices"></div>
+</div>
+
+<!-- EFFECT TOAST SCREEN -->
+<div class="screen" id="screen-effect">
+  <div class="match-scoreboard" id="match-scoreboard-effect"></div>
+  <div class="effect-banner" id="effect-banner">
+    <div class="effect-icon" id="effect-icon">🏀</div>
+    <div class="effect-headline" id="effect-headline"></div>
+    <div class="effect-sub" id="effect-text"></div>
+  </div>
+  <div class="badges-grid" id="effect-badges"></div>
+  <div class="mini-scoreboard" id="effect-mini"></div>
+  <div class="spacer"></div>
+  <button class="btn btn-primary" onclick="afterEffectContinue()" data-i18n="btn_continue">Continuer</button>
+</div>
+
+<!-- PLAYOFF ROUND RESULT -->
+<div class="screen" id="screen-playoff-result" style="justify-content:center; align-items:center; text-align:center;">
+  <div class="eyebrow" id="pr-eyebrow">Playoffs</div>
+  <div style="font-size:44px;" id="pr-icon">🏆</div>
+  <h2 class="display" id="pr-title" style="font-size:24px;"></h2>
+  <p id="pr-text"></p>
+  <div class="spacer"></div>
+  <button class="btn btn-primary" onclick="continueFromResult()" data-i18n="btn_continue">Continuer</button>
+</div>
+
+<!-- RETIREMENT CHOICE -->
+<div class="screen" id="screen-retirement">
+  <div class="eyebrow" data-i18n="retire_eyebrow">Fin de saison</div>
+  <h2 class="display" style="font-size:24px;" data-i18n="retire_title">Une nouvelle décision t'attend</h2>
+  <p data-i18n="retire_sub">Tu as atteint un âge charnière. Continuer l'aventure ou partir sur cette saison ?</p>
+  <div class="choices">
+    <div class="choice" onclick="chooseContinueCareer()">
+      <b data-i18n="retire_continue">Continuer ma carrière</b>
+      <span data-i18n="retire_continue_sub">Encore de belles pages à écrire</span>
+    </div>
+    <div class="choice" onclick="chooseRetireNow()">
+      <b data-i18n="retire_stop">Prendre ma retraite</b>
+      <span data-i18n="retire_stop_sub">Partir la tête haute, sur tes propres termes</span>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM TRANSFER -->
+<div class="screen" id="screen-team-transfer">
+  <div class="eyebrow" data-i18n="transfer_eyebrow">Marché des transferts</div>
+  <h2 class="display" style="font-size:24px;" data-i18n="transfer_title">Ton avenir se décide</h2>
+  <p data-i18n="transfer_sub">Ta franchise étudie les offres du marché. Où continues-tu l'aventure ?</p>
+  <div class="choices" id="transfer-choices"></div>
+</div>
+
+<!-- SEASON SUMMARY -->
+<div class="screen" id="screen-season-summary">
+  <div class="eyebrow" data-i18n="season_summary_eyebrow">Bilan de saison</div>
+  <h2 class="display" id="season-summary-title" style="font-size:25px;"></h2>
+  <div class="scrollzone">
+    <div class="card" style="text-align:center;">
+      <div class="rating-big"><b id="ss-rating">0.0</b><span data-i18n="rating_10">/10 de moyenne</span></div>
+      <div class="pill" id="ss-record" style="margin-top:8px;"></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><b id="ss-ppg">0</b><span data-i18n="stat_pts">Points / match</span></div>
+      <div class="stat-box"><b id="ss-apg">0</b><span data-i18n="stat_ast">Passes / match</span></div>
+      <div class="stat-box"><b id="ss-bpg">0</b><span data-i18n="stat_blk">Contres / match</span></div>
+    </div>
+    <div class="card">
+      <p class="season-quote" id="ss-summary-text"></p>
+    </div>
+    <div id="ss-playoff-wrap" style="display:none;">
+      <h3 class="display" style="font-size:15px; margin-bottom:8px;" data-i18n="playoff_recap">🏀 Parcours en playoffs</h3>
+      <p id="ss-playoff-text"></p>
+    </div>
+    <div id="ss-trophies-wrap">
+      <h3 class="display" style="font-size:15px; margin-bottom:8px;" data-i18n="season_trophies">🏆 Trophées de la saison</h3>
+      <div class="trophy-list" id="ss-trophies"></div>
+    </div>
+  </div>
+  <div class="footer-fixed">
+    <button class="btn btn-primary" id="ss-next-btn" onclick="afterSeasonSummary()">Saison suivante</button>
+  </div>
+</div>
+
+<!-- CAREER END -->
+<div class="screen" id="screen-career-end">
+  <div class="eyebrow" data-i18n="end_eyebrow">Fin de carrière</div>
+  <h2 class="display" id="end-title" style="font-size:27px;"></h2>
+  <div class="scrollzone">
+    <div class="card">
+      <p id="end-narrative" class="season-quote"></p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><b id="end-total-points">0</b><span data-i18n="end_total_pts">Points carrière</span></div>
+      <div class="stat-box"><b id="end-seasons">0</b><span data-i18n="end_seasons">Saisons jouées</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><b id="end-avg-rating">0</b><span data-i18n="end_avg_rating">Note moyenne</span></div>
+      <div class="stat-box"><b id="end-trophy-count">0</b><span data-i18n="end_trophy_count">Trophées totaux</span></div>
+    </div>
+    <div>
+      <h3 class="display" style="font-size:15px; margin-bottom:8px;" data-i18n="end_palmares">🏆 Palmarès complet</h3>
+      <div class="trophy-list" id="end-trophies"></div>
+    </div>
+  </div>
+  <div class="footer-fixed btn-stack" style="max-width:none;">
+    <button class="btn btn-gold" onclick="openShareModal()" data-i18n="end_share">📤 Partager mon bilan de carrière</button>
+    <button class="btn btn-primary" onclick="startNewCareer()" data-i18n="end_new">Nouvelle carrière</button>
+    <button class="btn btn-ghost" onclick="showScreen('screen-home')" data-i18n="end_home">Accueil</button>
+  </div>
+</div>
+
+</div>
+
+
+<!-- SLOT PICKER -->
+<div class="screen" id="screen-slot-picker">
+  <div class="eyebrow" id="slot-picker-eyebrow">Choisir un slot</div>
+  <h2 class="display" id="slot-picker-title" style="font-size:24px;">Quelle carrière ?</h2>
+  <div class="slot-grid" id="slot-grid"></div>
+</div>
+
+<!-- BADGE CABINET -->
+<div class="screen" id="screen-badge-cabinet" style="justify-content:flex-start;">
+  <div class="eyebrow" data-i18n="badges_eyebrow">Vitrine</div>
+  <h2 class="display" style="font-size:24px;" data-i18n="badges_title">Mes badges</h2>
+  <div id="badges-earned-count" style="font-size:12px; color:var(--sub); font-family:'Oswald',sans-serif; letter-spacing:1px;"></div>
+  <div class="scrollzone" style="flex:1;">
+    <div class="badge-grid" id="badge-grid"></div>
+  </div>
+  <div class="footer-fixed"><button class="btn btn-ghost" onclick="showScreen('screen-home')" data-i18n="btn_back">Retour</button></div>
+</div>
+
+<!-- DAILY SCORE REVEAL -->
+<div class="screen" id="screen-daily-score" style="justify-content:center; align-items:center; text-align:center; gap:14px;">
+  <div class="eyebrow" data-i18n="daily_score_eyebrow">Score du jour</div>
+  <div class="score-big">
+    <div class="pts" id="daily-score-pts">0</div>
+    <div class="pts-label" data-i18n="daily_score_label">Points</div>
+  </div>
+  <div class="card" style="width:100%;" id="daily-score-detail"></div>
+  <p id="daily-score-rank-text" style="font-size:13px;"></p>
+  <input class="name-input" id="daily-name-input" maxlength="18" placeholder="Ton pseudo pour le classement">
+  <button class="btn btn-gold" onclick="submitDailyScore()" data-i18n="daily_score_submit">📤 Publier mon score</button>
+  <button class="btn btn-ghost" onclick="showScreen('screen-career-end')" data-i18n="daily_score_skip">Passer</button>
+</div>
+
+<!-- DAILY LEADERBOARD -->
+<div class="screen" id="screen-leaderboard" style="justify-content:flex-start;">
+  <div class="eyebrow" id="lb-date-eyebrow">Classement du jour</div>
+  <h2 class="display" style="font-size:22px;" data-i18n="lb_title">Classement</h2>
+  <div class="scrollzone" style="flex:1;">
+    <div id="lb-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+  <div class="footer-fixed btn-stack" style="max-width:none;">
+    <button class="btn btn-primary" onclick="showScreen('screen-career-end')" data-i18n="lb_close">Voir mon bilan</button>
+  </div>
+</div>
+
+
+<script>
+/* ===================== LANG ===================== */
+let lang = 'fr';
+const UI = {
+  home_tagline:{fr:"Deviens une légende de la NBA", en:"Become an NBA legend"},
+  home_pitch:{fr:"Crée ton joueur, vis une carrière complète de 18 à 42 ans, et écris ta propre histoire, match après match, décision après décision.", en:"Create your player, live a full career from 18 to 42, and write your own story, game after game, decision after decision."},
+  home_new:{fr:"🏀 Nouvelle carrière", en:"🏀 New career"},
+  home_daily:{fr:"🔥 Carrière du jour", en:"🔥 Career of the day"},
+  home_daily_sub:{fr:"Le même défi pour tout le monde aujourd'hui", en:"The same challenge for everyone today"},
+  home_continue:{fr:"Continuer ma carrière", en:"Continue my career"},
+  home_rules:{fr:"Comment jouer ?", en:"How to play?"},
+  rules_eyebrow:{fr:"Le concept", en:"The concept"},
+  rules_title:{fr:"Comment jouer", en:"How to play"},
+  rules_p1:{fr:"Tu crées un joueur depuis zéro : pays, poste, personnalité, agent. Deux choix de pré-draft détermineront au hasard la franchise NBA qui te sélectionne — exactement comme une vraie draft.", en:"You build a player from scratch: country, position, personality, agent. Two pre-draft choices randomly determine the NBA franchise that drafts you — just like a real draft."},
+  rules_p2:{fr:"Ta carrière dure de 18 à 42 ans. Chaque saison, 1 à 2 dilemmes viennent bousculer ton parcours. Si ton équipe se qualifie, tu vis aussi les playoffs tour par tour.", en:"Your career runs from 18 to 42. Each season, 1 to 2 dilemmas shake up your path. If your team qualifies, you also live the playoffs round by round."},
+  rules_p3:{fr:"À la fin de chaque saison : résumé complet (points, passes, contres, note). À 42 ans, un bilan de carrière entier t'attend, prêt à être partagé.", en:"At the end of each season: a full recap (points, assists, blocks, rating). At 42, a full career summary awaits, ready to be shared."},
+  btn_back:{fr:"Retour", en:"Back"},
+  btn_continue:{fr:"Continuer", en:"Continue"},
+  dice:{fr:"Aléatoire", en:"Random"},
+  step1:{fr:"Étape 1 / 4", en:"Step 1 / 4"},
+  step2:{fr:"Étape 2 / 4", en:"Step 2 / 4"},
+  step3:{fr:"Étape 3 / 4", en:"Step 3 / 4"},
+  retire_eyebrow:{fr:"Fin de saison", en:"End of season"},
+  retire_title:{fr:"Une nouvelle décision t'attend", en:"A new decision awaits"},
+  retire_sub:{fr:"Tu as atteint un âge charnière. Continuer l'aventure ou partir sur cette saison ?", en:"You've reached a pivotal age. Keep going or walk away on this season?"},
+  retire_continue:{fr:"Continuer ma carrière", en:"Continue my career"},
+  retire_continue_sub:{fr:"Encore de belles pages à écrire", en:"There are still great chapters to write"},
+  retire_stop:{fr:"Prendre ma retraite", en:"Retire"},
+  retire_stop_sub:{fr:"Partir la tête haute, sur tes propres termes", en:"Walk away on your own terms, head held high"},
+  transfer_eyebrow:{fr:"Marché des transferts", en:"Trade market"},
+  transfer_title:{fr:"Ton avenir se décide", en:"Your future is being decided"},
+  transfer_sub:{fr:"Ta franchise étudie les offres du marché. Où continues-tu l'aventure ?", en:"Your franchise is weighing offers from around the league. Where do you continue your journey?"},
+  transfer_stay_sub:{fr:"Rester fidèle à la franchise actuelle", en:"Stay loyal to your current franchise"},
+  transfer_join_sub:{fr:"Rejoindre cette franchise", en:"Join this franchise"},
+  country_title:{fr:"Ton pays d'origine", en:"Your home country"},
+  country_sub:{fr:"D'où viens-tu avant de tenter ta chance en NBA ?", en:"Where are you from before trying your luck in the NBA?"},
+  position_title:{fr:"Ton poste", en:"Your position"},
+  position_sub:{fr:"Chaque poste a ses propres forces sur le terrain.", en:"Each position has its own strengths on the court."},
+  personality_title:{fr:"Ta personnalité", en:"Your personality"},
+  personality_sub:{fr:"Elle influencera durablement ton style de carrière.", en:"It will shape your career style for good."},
+  agent_title:{fr:"Ton agent", en:"Your agent"},
+  agent_sub:{fr:"Il négociera pour toi et orientera ta trajectoire hors-terrain.", en:"They'll negotiate for you and shape your off-court path."},
+  predraft1_eyebrow:{fr:"Pré-draft — Question 1", en:"Pre-draft — Question 1"},
+  predraft2_eyebrow:{fr:"Pré-draft — Question 2", en:"Pre-draft — Question 2"},
+  daily_eyebrow:{fr:"Défi du jour", en:"Challenge of the day"},
+  daily_title:{fr:"Ton profil du jour", en:"Today's profile"},
+  daily_sub:{fr:"Ce profil est identique pour tous les joueurs aujourd'hui. À toi de faire la différence avec tes choix.", en:"This profile is the same for every player today. It's up to you to make the difference with your choices."},
+  daily_start:{fr:"Découvrir ma franchise", en:"Reveal my franchise"},
+  draft_eyebrow:{fr:"Draft Night", en:"Draft Night"},
+  draft_suspense_eyebrow:{fr:"La franchise va t'annoncer...", en:"The franchise is about to announce..."},
+  match_start:{fr:"C'est parti", en:"Let's go"},
+  draft_title:{fr:"La franchise t'annonce...", en:"The franchise announces..."},
+  draft_selected_by:{fr:"Tu es sélectionné par", en:"You are drafted by"},
+  draft_start:{fr:"Commencer ma carrière (18 ans)", en:"Start my career (age 18)"},
+  season_summary_eyebrow:{fr:"Bilan de saison", en:"Season recap"},
+  rating_10:{fr:"/10 de moyenne", en:"/10 average"},
+  stat_pts:{fr:"Points / match", en:"Points / game"},
+  stat_ast:{fr:"Passes / match", en:"Assists / game"},
+  stat_blk:{fr:"Contres / match", en:"Blocks / game"},
+  playoff_recap:{fr:"🏀 Parcours en playoffs", en:"🏀 Playoff run"},
+  season_trophies:{fr:"🏆 Trophées de la saison", en:"🏆 Season trophies"},
+  end_eyebrow:{fr:"Fin de carrière", en:"Career over"},
+  end_total_pts:{fr:"Points carrière", en:"Career points"},
+  end_seasons:{fr:"Saisons jouées", en:"Seasons played"},
+  end_avg_rating:{fr:"Note moyenne", en:"Average rating"},
+  end_trophy_count:{fr:"Trophées totaux", en:"Total trophies"},
+  end_palmares:{fr:"🏆 Palmarès complet", en:"🏆 Full trophy case"},
+  end_share:{fr:"📤 Partager mon bilan de carrière", en:"📤 Share my career recap"},
+  end_new:{fr:"Nouvelle carrière", en:"New career"},
+  end_home:{fr:"Accueil", en:"Home"},
+  share_title:{fr:"Partager mon bilan", en:"Share my recap"},
+  share_message:{fr:"Message", en:"Message"},
+  share_more:{fr:"Plus d'options", en:"More options"},
+  share_copy:{fr:"Copier le texte", en:"Copy text"},
+  share_close:{fr:"Fermer", en:"Close"},
+};
+function t(key){ return (UI[key] && UI[key][lang]) || key; }
+function L(obj){ return obj[lang] || obj.fr; }
+function applyStaticTranslations(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.title = lang==='fr' ? "HOOP LEGEND — Ta carrière NBA" : "HOOP LEGEND — Your NBA career";
+}
+function toggleLangMenu(){ document.getElementById('lang-menu').classList.toggle('open'); }
+function setLang(l){
+  lang = l;
+  document.querySelector('.lang-btn').textContent = l.toUpperCase();
+  document.getElementById('lang-menu').classList.remove('open');
+  applyStaticTranslations();
+}
+
+/* ===================== DATA ===================== */
+const COUNTRIES = [
+  {name:{fr:"France",en:"France"}, flag:"🇫🇷", bonus:"playmaking"},
+  {name:{fr:"Espagne",en:"Spain"}, flag:"🇪🇸", bonus:"defense"},
+  {name:{fr:"États-Unis",en:"United States"}, flag:"🇺🇸", bonus:"scoring"},
+  {name:{fr:"Canada",en:"Canada"}, flag:"🇨🇦", bonus:"scoring"},
+  {name:{fr:"Serbie",en:"Serbia"}, flag:"🇷🇸", bonus:"playmaking"},
+  {name:{fr:"Lituanie",en:"Lithuania"}, flag:"🇱🇹", bonus:"defense"},
+  {name:{fr:"Australie",en:"Australia"}, flag:"🇦🇺", bonus:"athleticism"},
+  {name:{fr:"Nigeria",en:"Nigeria"}, flag:"🇳🇬", bonus:"athleticism"},
+  {name:{fr:"Grèce",en:"Greece"}, flag:"🇬🇷", bonus:"athleticism"},
+  {name:{fr:"Slovénie",en:"Slovenia"}, flag:"🇸🇮", bonus:"playmaking"},
+  {name:{fr:"Argentine",en:"Argentina"}, flag:"🇦🇷", bonus:"playmaking"},
+  {name:{fr:"Cameroun",en:"Cameroon"}, flag:"🇨🇲", bonus:"defense"},
+  {name:{fr:"Allemagne",en:"Germany"}, flag:"🇩🇪", bonus:"scoring"},
+  {name:{fr:"Italie",en:"Italy"}, flag:"🇮🇹", bonus:"defense"},
+  {name:{fr:"Brésil",en:"Brazil"}, flag:"🇧🇷", bonus:"athleticism"},
+];
+
+const POSITIONS = [
+  {id:'PG', name:{fr:"Meneur",en:"Point Guard"}, desc:{fr:"Le chef d'orchestre, roi de la passe.", en:"The floor general, master of the assist."}, icon:"🧠", bonus:{playmaking:12}, mult:{ppg:0.85, apg:1.45, bpg:0.4}},
+  {id:'SG', name:{fr:"Arrière",en:"Shooting Guard"}, desc:{fr:"Le scoreur extérieur, dangereux à 3 points.", en:"The perimeter scorer, dangerous from deep."}, icon:"🎯", bonus:{scoring:12}, mult:{ppg:1.15, apg:0.85, bpg:0.5}},
+  {id:'SF', name:{fr:"Ailier",en:"Small Forward"}, desc:{fr:"Polyvalent, capable de tout faire sur le terrain.", en:"Versatile, able to do everything on court."}, icon:"🔥", bonus:{scoring:6, defense:6}, mult:{ppg:1.05, apg:1.0, bpg:0.8}},
+  {id:'PF', name:{fr:"Ailier fort",en:"Power Forward"}, desc:{fr:"Puissant proche du panier, redoutable au rebond.", en:"Powerful near the rim, a rebounding threat."}, icon:"💪", bonus:{defense:9, athleticism:6}, mult:{ppg:0.95, apg:0.7, bpg:1.15}},
+  {id:'C', name:{fr:"Pivot",en:"Center"}, desc:{fr:"Le rempart défensif, maître de la raquette.", en:"The defensive anchor, master of the paint."}, icon:"🏰", bonus:{defense:12, athleticism:6}, mult:{ppg:0.85, apg:0.45, bpg:1.6}},
+];
+
+const PERSONALITIES = [
+  {name:{fr:"Le Leader",en:"The Leader"}, desc:{fr:"Tu galvanises le vestiaire et fais briller tes coéquipiers.", en:"You energize the locker room and elevate your teammates."}, effect:{playmaking:5, popularity:5, morale:5}},
+  {name:{fr:"Le Showman",en:"The Showman"}, desc:{fr:"Tu joues pour le spectacle et les projecteurs.", en:"You play for the show and the spotlight."}, effect:{scoring:5, popularity:8, morale:0}},
+  {name:{fr:"Le Travailleur discret",en:"The Quiet Worker"}, desc:{fr:"Pas de bruit, juste des résultats constants.", en:"No noise, just consistent results."}, effect:{defense:5, morale:6, popularity:-2}},
+  {name:{fr:"Le Fonceur",en:"The Risk-Taker"}, desc:{fr:"Tu prends des risques, pour le meilleur et pour le pire.", en:"You take risks, for better or worse."}, effect:{athleticism:7, morale:-2, injuryRisk:4}},
+];
+
+const AGENTS = [
+  {name:{fr:"Agent Business",en:"Business Agent"}, desc:{fr:"Spécialiste des gros contrats et des sponsors.", en:"Specialist in big contracts and sponsorships."}, effect:{popularity:6, money:8}},
+  {name:{fr:"Agent Développement",en:"Development Agent"}, desc:{fr:"Concentré sur ta progression athlétique pure.", en:"Focused purely on your athletic development."}, effect:{scoring:2, defense:2, athleticism:2, playmaking:2}},
+  {name:{fr:"Agent Discret",en:"Low-Profile Agent"}, desc:{fr:"Il te protège des scandales et gère ta stabilité.", en:"He shields you from scandals and manages your stability."}, effect:{morale:8, injuryRisk:-2}},
+];
+
+const TEAMS = [
+  {name:"Celtics", conf:"east", tags:["contender","big"]}, {name:"Nets", conf:"east", tags:["big","rebuild"]},
+  {name:"Knicks", conf:"east", tags:["big","contender"]}, {name:"76ers", conf:"east", tags:["contender","big"]},
+  {name:"Raptors", conf:"east", tags:["small","rebuild"]}, {name:"Bulls", conf:"east", tags:["big","rebuild"]},
+  {name:"Cavaliers", conf:"east", tags:["contender","small"]}, {name:"Pistons", conf:"east", tags:["rebuild","small"]},
+  {name:"Pacers", conf:"east", tags:["small","contender"]}, {name:"Bucks", conf:"east", tags:["small","contender"]},
+  {name:"Hawks", conf:"east", tags:["small","rebuild"]}, {name:"Hornets", conf:"east", tags:["small","rebuild"]},
+  {name:"Heat", conf:"east", tags:["big","contender"]}, {name:"Magic", conf:"east", tags:["small","contender"]},
+  {name:"Wizards", conf:"east", tags:["big","rebuild"]}, {name:"Nuggets", conf:"west", tags:["small","contender"]},
+  {name:"Timberwolves", conf:"west", tags:["small","contender"]}, {name:"Thunder", conf:"west", tags:["small","contender"]},
+  {name:"Blazers", conf:"west", tags:["small","rebuild"]}, {name:"Jazz", conf:"west", tags:["small","rebuild"]},
+  {name:"Warriors", conf:"west", tags:["big","contender"]}, {name:"Clippers", conf:"west", tags:["big","contender"]},
+  {name:"Lakers", conf:"west", tags:["big","contender"]}, {name:"Suns", conf:"west", tags:["small","contender"]},
+  {name:"Kings", conf:"west", tags:["small","rebuild"]}, {name:"Mavericks", conf:"west", tags:["big","contender"]},
+  {name:"Rockets", conf:"west", tags:["big","rebuild"]}, {name:"Grizzlies", conf:"west", tags:["small","contender"]},
+  {name:"Pelicans", conf:"west", tags:["small","rebuild"]}, {name:"Spurs", conf:"west", tags:["small","rebuild"]},
+];
+
+const TEAM_COLORS = {
+  Celtics:['#007A33','#BA9653'], Nets:['#061922','#CCCCCC'], Knicks:['#006BB6','#F58426'],
+  "76ers":['#006BB6','#ED174C'], Raptors:['#CE1141','#000000'], Bulls:['#CE1141','#000000'],
+  Cavaliers:['#860038','#FDBB30'], Pistons:['#C8102E','#1D42BA'], Pacers:['#002D62','#FDBB30'],
+  Bucks:['#00471B','#EEE1C6'], Hawks:['#E03A3E','#C1D32F'], Hornets:['#1D1160','#00788C'],
+  Heat:['#98002E','#F9A01B'], Magic:['#0077C0','#C4CED4'], Wizards:['#002B5C','#E31837'],
+  Nuggets:['#0E2240','#FEC524'], Timberwolves:['#0C2340','#78BE20'], Thunder:['#007AC1','#EF3B24'],
+  Blazers:['#E03A3E','#000000'], Jazz:['#002B5C','#F9A01B'], Warriors:['#1D428A','#FFC72C'],
+  Clippers:['#C8102E','#1D428A'], Lakers:['#552583','#FDB927'], Suns:['#1D1160','#E56020'],
+  Kings:['#5A2D81','#63727A'], Mavericks:['#00538C','#002B5E'], Rockets:['#CE1141','#000000'],
+  Grizzlies:['#5D76A9','#12173F'], Pelicans:['#0C2340','#C8102E'], Spurs:['#C4CED4','#000000'],
+};
+
+const PREDRAFT_Q1 = {
+  title:{fr:"L'entretien avec les recruteurs", en:"The interview with scouts"},
+  sub:{fr:"Chaque franchise t'observe. Comment abordes-tu ce moment clé ?", en:"Every franchise is watching. How do you approach this key moment?"},
+  options:[
+    {label:{fr:"Tu vends ton profil de scoreur pur",en:"You sell yourself as a pure scorer"}, tags:["contender","big"]},
+    {label:{fr:"Tu insistes sur ton QI basket et ton altruisme",en:"You emphasize your basketball IQ and selflessness"}, tags:["small","contender"]},
+    {label:{fr:"Tu mets en avant ta hargne défensive",en:"You highlight your defensive intensity"}, tags:["rebuild","small"]},
+    {label:{fr:"Tu restes toi-même, sans calcul",en:"You stay true to yourself, no calculation"}, tags:["big","rebuild"]},
+  ]
+};
+const PREDRAFT_Q2 = {
+  title:{fr:"Le workout pré-draft", en:"The pre-draft workout"},
+  sub:{fr:"Dernière impression avant le grand soir. Quel exercice choisis-tu de dominer ?", en:"Last impression before draft night. Which drill do you choose to dominate?"},
+  options:[
+    {label:{fr:"Un duel 1 contre 1 face au meilleur prospect",en:"A 1-on-1 duel against the top prospect"}, tags:["contender","big"]},
+    {label:{fr:"Un exercice de tir à 3 points sous pression",en:"A pressure 3-point shooting drill"}, tags:["contender","small"]},
+    {label:{fr:"Un test physique intense (vitesse, détente)",en:"An intense physical test (speed, vertical)"}, tags:["rebuild","big"]},
+    {label:{fr:"Une séance vidéo pour montrer ta lecture du jeu",en:"A film session to show your basketball reading"}, tags:["rebuild","small"]},
+  ]
+};
+
+const FIRST_NAMES = ["Zayden","Marcus","Kaidon","Jalen","Dario","Nikolas","Tyrese","Ronan","Kaelen","Andre","Malik","Stefan","Deshawn","Luca","Amari","Tobias","Kenji","Ezra","Dominik","Trevon","Isaiah","Bastien","Kofi","Rasheed"];
+const LAST_NAMES = ["Barrow","Voss","Delgado","Whitfield","Kovac","Okafor","Bellamy","Sørensen","Marchetti","Reyes","Sinclair","Duarte","Callahan","Novak","Ashworth","Petrov","Halloran","Mensah","Carrow","Devereux","Blackwood","Renner","Osei","Vantage"];
+function randomName(rng){
+  const r = rng || Math.random;
+  const f = FIRST_NAMES[Math.floor(r()*FIRST_NAMES.length)];
+  const l = LAST_NAMES[Math.floor(r()*LAST_NAMES.length)];
+  return `${f} ${l}`;
+}
+
+/* Season events pool. Effects reworked with real risk/reward, mixed choice counts 2-4 */
+const EVENTS = [
+  {tag:{fr:"Vestiaire",en:"Locker room"}, title:{fr:"Tension dans le vestiaire",en:"Locker room tension"}, text:{fr:"Un coéquipier plus âgé critique ton attitude en réunion d'équipe.",en:"A veteran teammate criticizes your attitude during a team meeting."}, choices:[
+    {label:{fr:"Tu réponds fermement devant tout le monde",en:"You respond firmly in front of everyone"}, effect:{popularity:3, morale:-4}},
+    {label:{fr:"Tu vas t'expliquer en privé",en:"You talk it out privately"}, effect:{morale:4, playmaking:1}},
+    {label:{fr:"Tu ignores et laisses parler ton jeu",en:"You ignore it and let your game talk"}, effect:{scoring:3, morale:-2}},
+  ]},
+  {tag:{fr:"Coach",en:"Coach"}, title:{fr:"Désaccord sur ton temps de jeu",en:"Disagreement over playing time"}, text:{fr:"Le coach réduit tes minutes sans explication claire.",en:"The coach cuts your minutes with no clear explanation."}, choices:[
+    {label:{fr:"Tu demandes une réunion pour comprendre",en:"You ask for a meeting to understand"}, effect:{morale:3, playmaking:1}},
+    {label:{fr:"Tu laisses filtrer ta frustration en interview",en:"You vent your frustration in an interview"}, effect:{popularity:2, morale:-4}},
+  ]},
+  {tag:{fr:"Médias",en:"Media"}, title:{fr:"Interview polémique",en:"Controversial interview"}, text:{fr:"Un journaliste te pousse à commenter un rival direct.",en:"A reporter pushes you to comment on a direct rival."}, choices:[
+    {label:{fr:"Tu envoies une pique bien sentie",en:"You fire back a sharp jab"}, effect:{popularity:6, morale:-4}},
+    {label:{fr:"Tu restes diplomate et évasif",en:"You stay diplomatic and evasive"}, effect:{morale:2, popularity:1}},
+    {label:{fr:"Tu recadres la question sur le collectif",en:"You redirect the question to the team"}, effect:{playmaking:2, popularity:2}},
+  ]},
+  {tag:{fr:"Contrat",en:"Contract"}, title:{fr:"Négociation de prolongation",en:"Extension negotiation"}, text:{fr:"Le front office te propose une extension de contrat.",en:"The front office offers you a contract extension."}, choices:[
+    {label:{fr:"Tu signes rapidement pour la sécurité",en:"You sign quickly for security"}, effect:{morale:5, popularity:-1}},
+    {label:{fr:"Tu fais monter les enchères publiquement",en:"You drive up the price publicly"}, effect:{popularity:5, morale:-5}},
+  ]},
+  {tag:{fr:"Blessure",en:"Injury"}, title:{fr:"Douleur récurrente au genou",en:"Recurring knee pain"}, text:{fr:"Une gêne physique s'installe pendant la préparation.",en:"A physical discomfort settles in during training camp."}, choices:[
+    {label:{fr:"Tu joues quand même à fond",en:"You play through it anyway"}, effect:{scoring:3, athleticism:-3, morale:-3}, injuryRisk:10},
+    {label:{fr:"Tu lèves le pied et soignes en priorité",en:"You ease off and prioritize treatment"}, effect:{morale:2, athleticism:1}, injuryRisk:-8},
+    {label:{fr:"Tu adaptes ton jeu pour ménager l'articulation",en:"You adapt your game to protect the joint"}, effect:{defense:2, playmaking:1}},
+  ]},
+  {tag:{fr:"Trade",en:"Trade"}, title:{fr:"Rumeur de transfert",en:"Trade rumor"}, text:{fr:"Ton nom circule dans des discussions de trade.",en:"Your name is circulating in trade talks."}, choices:[
+    {label:{fr:"Tu hausses ton niveau de jeu pour prouver ta valeur",en:"You raise your level to prove your worth"}, effect:{scoring:4, athleticism:1, morale:-2}},
+    {label:{fr:"Tu demandes des clarifications à la direction",en:"You demand clarity from management"}, effect:{morale:3, popularity:1}},
+  ]},
+  {tag:{fr:"Mentorat",en:"Mentorship"}, minAge:23, title:{fr:"Un rookie te demande conseil",en:"A rookie asks for advice"}, text:{fr:"Un jeune joueur cherche un mentor dans le vestiaire.",en:"A young player is looking for a mentor in the locker room."}, choices:[
+    {label:{fr:"Tu prends du temps pour le guider",en:"You take time to guide him"}, effect:{playmaking:3, popularity:2, morale:2}},
+    {label:{fr:"Tu restes concentré sur ta propre saison",en:"You stay focused on your own season"}, effect:{scoring:2, morale:-1}},
+    {label:{fr:"Tu l'intègres dans tes routines d'entraînement",en:"You bring him into your training routine"}, effect:{defense:2, playmaking:2}},
+  ]},
+  {tag:{fr:"Sponsors",en:"Sponsors"}, title:{fr:"Choix d'un partenaire commercial",en:"Choosing a sponsor"}, text:{fr:"Deux marques rivalisent pour te sponsoriser.",en:"Two brands are competing to sponsor you."}, choices:[
+    {label:{fr:"Tu choisis la marque la plus prestigieuse",en:"You choose the most prestigious brand"}, effect:{popularity:6, morale:-2}},
+    {label:{fr:"Tu choisis la marque locale, plus proche de toi",en:"You choose the local brand, closer to you"}, effect:{popularity:2, morale:4}},
+  ]},
+  {tag:{fr:"All-Star Break",en:"All-Star Break"}, title:{fr:"Break All-Star",en:"All-Star break"}, text:{fr:"Quelques jours de pause au milieu de la saison.",en:"A few days off in the middle of the season."}, choices:[
+    {label:{fr:"Tu multiplies les apparitions promotionnelles",en:"You pack your schedule with promo appearances"}, effect:{popularity:5, morale:-3, athleticism:-1}},
+    {label:{fr:"Tu te reposes intégralement en famille",en:"You rest fully with family"}, effect:{morale:6, athleticism:1}},
+    {label:{fr:"Tu continues à t'entraîner discrètement",en:"You keep training quietly"}, effect:{scoring:2, defense:2, morale:-1}},
+  ]},
+  {tag:{fr:"Match",en:"Game"}, title:{fr:"Le tir décisif",en:"The game-winning shot"}, text:{fr:"Il reste 3 secondes, ton équipe est menée d'un point. Le ballon arrive vers toi.",en:"3 seconds left, your team trails by one. The ball comes to you."}, choices:[
+    {label:{fr:"Je tente le tir de la gagne",en:"I take the game-winning shot"}, risky:{chance:0.55, onSuccess:{scoring:6, popularity:6, morale:6}, onFail:{scoring:-1, morale:-4, popularity:-1}}},
+    {label:{fr:"Je fais la passe au tireur le plus chaud",en:"I pass to the hottest shooter"}, risky:{chance:0.65, onSuccess:{playmaking:5, morale:4}, onFail:{playmaking:1, morale:-4}}},
+    {label:{fr:"Je pénètre pour forcer la faute",en:"I drive to draw the foul"}, risky:{chance:0.5, onSuccess:{athleticism:4, scoring:3, morale:3}, onFail:{athleticism:-1, morale:-5}}},
+  ]},
+  {tag:{fr:"Match",en:"Game"}, title:{fr:"Double marquage adverse",en:"Opponent double-teams you"}, text:{fr:"L'adversaire envoie deux défenseurs sur toi à chaque possession.",en:"The opponent sends two defenders at you on every possession."}, choices:[
+    {label:{fr:"Je force malgré tout mes tirs",en:"I force my shots anyway"}, risky:{chance:0.4, onSuccess:{scoring:6, morale:3}, onFail:{scoring:-1, morale:-4}}},
+    {label:{fr:"Je fais tourner le ballon vers mes coéquipiers",en:"I move the ball to my teammates"}, effect:{playmaking:4, morale:2}},
+  ]},
+  {tag:{fr:"Rivalité",en:"Rivalry"}, title:{fr:"Duel face à ton rival direct",en:"Duel against your direct rival"}, text:{fr:"Un adversaire te chambre avant le coup d'envoi.",en:"A rival trash-talks you before tip-off."}, choices:[
+    {label:{fr:"Tu réponds sur le terrain avec agressivité",en:"You respond on court with aggression"}, risky:{chance:0.5, onSuccess:{scoring:5, popularity:3}, onFail:{scoring:-1, morale:-4}}},
+    {label:{fr:"Tu restes stoïque et professionnel",en:"You stay stoic and professional"}, effect:{defense:3, morale:2}},
+    {label:{fr:"Tu joues collectif pour l'humilier au score",en:"You play team ball to humble him on the scoreboard"}, effect:{playmaking:4, popularity:2}},
+  ]},
+  {tag:{fr:"Préparation",en:"Off-season"}, title:{fr:"Programme d'entraînement estival",en:"Summer training program"}, text:{fr:"Il faut choisir un axe de travail pour l'intersaison.",en:"You need to choose a focus for the off-season."}, choices:[
+    {label:{fr:"Musculation et explosivité",en:"Strength and explosiveness"}, effect:{athleticism:8}},
+    {label:{fr:"Tir et finitions",en:"Shooting and finishing"}, effect:{scoring:8}},
+    {label:{fr:"Vision de jeu et prise de décision",en:"Court vision and decision-making"}, effect:{playmaking:8}},
+    {label:{fr:"Travail défensif individuel",en:"Individual defensive work"}, effect:{defense:8}},
+  ]},
+  {tag:{fr:"Documentaire",en:"Documentary"}, title:{fr:"Proposition de documentaire",en:"Documentary proposal"}, text:{fr:"Une plateforme veut suivre ta saison en caméra embarquée.",en:"A streaming platform wants to film your season up close."}, choices:[
+    {label:{fr:"Tu acceptes, quitte à être exposé",en:"You accept, even if it means exposure"}, effect:{popularity:7, morale:-3}},
+    {label:{fr:"Tu refuses pour préserver ta bulle",en:"You refuse to protect your privacy"}, effect:{morale:4}},
+  ]},
+  {tag:{fr:"Charité",en:"Charity"}, title:{fr:"Cause caritative locale",en:"Local charity cause"}, text:{fr:"Une association de ta ville d'adoption sollicite ton image.",en:"A local charity is asking for your support."}, choices:[
+    {label:{fr:"Tu t'investis personnellement",en:"You get personally involved"}, effect:{popularity:4, morale:4}},
+    {label:{fr:"Tu délègues à ta fondation",en:"You delegate to your foundation"}, effect:{popularity:2}},
+  ]},
+  {tag:{fr:"Vestiaire",en:"Locker room"}, title:{fr:"Nouveau système offensif",en:"New offensive system"}, text:{fr:"Le coach installe un nouveau schéma tactique complexe.",en:"The coach installs a complex new tactical scheme."}, choices:[
+    {label:{fr:"Tu t'adaptes en donnant l'exemple",en:"You adapt and lead by example"}, effect:{playmaking:3, defense:1}},
+    {label:{fr:"Tu résistes et joues à l'instinct",en:"You resist and play on instinct"}, effect:{scoring:3, morale:-4}},
+  ]},
+  {tag:{fr:"Récompense",en:"Recognition"}, title:{fr:"Sélection au All-Star Game ?",en:"All-Star Game selection?"}, text:{fr:"Les votes des fans et des joueurs approchent.",en:"Fan and player voting is approaching."}, choices:[
+    {label:{fr:"Tu fais campagne sur les réseaux",en:"You campaign on social media"}, effect:{popularity:6, morale:-2}},
+    {label:{fr:"Tu laisses tes stats parler",en:"You let your stats speak"}, effect:{scoring:2}},
+  ]},
+  {tag:{fr:"Famille",en:"Family"}, title:{fr:"Équilibre vie perso / carrière",en:"Balancing life and career"}, text:{fr:"Un événement familial important tombe en pleine saison.",en:"An important family event falls right in the middle of the season."}, choices:[
+    {label:{fr:"Tu priorises ta famille, quitte à rater un match",en:"You prioritize family, even missing a game"}, effect:{morale:6, popularity:-2}},
+    {label:{fr:"Tu restes concentré sur le calendrier NBA",en:"You stay focused on the NBA schedule"}, effect:{scoring:2, morale:-5}},
+  ]},
+  {tag:{fr:"Leadership",en:"Leadership"}, minAge:22, title:{fr:"Le coach te propose le brassard",en:"The coach offers you the captaincy"}, text:{fr:"On t'offre le rôle de capitaine officieux du vestiaire.",en:"You're offered the unofficial captain role."}, choices:[
+    {label:{fr:"Tu acceptes avec fierté",en:"You accept with pride"}, effect:{playmaking:4, popularity:3, morale:2}},
+    {label:{fr:"Tu refuses, tu préfères mener par l'exemple",en:"You decline, preferring to lead by example"}, effect:{defense:2, morale:2}},
+  ]},
+  {tag:{fr:"Réseaux",en:"Social media"}, title:{fr:"Bad buzz sur les réseaux sociaux",en:"Social media backlash"}, text:{fr:"Une story mal interprétée fait polémique.",en:"A misread story sparks controversy."}, choices:[
+    {label:{fr:"Tu t'expliques publiquement",en:"You explain yourself publicly"}, effect:{popularity:2, morale:-3}},
+    {label:{fr:"Tu supprimes et laisses passer l'orage",en:"You delete it and let it blow over"}, effect:{morale:-1}},
+    {label:{fr:"Tu en fais un trait d'humour assumé",en:"You own it with humor"}, effect:{popularity:5, morale:1}},
+  ]},
+  {tag:{fr:"Coéquipiers",en:"Teammates"}, title:{fr:"Rivalité interne pour le poste de titulaire",en:"Internal rivalry for the starting spot"}, text:{fr:"Un coéquipier vise ta place dans le cinq de départ.",en:"A teammate is eyeing your starting spot."}, choices:[
+    {label:{fr:"Tu hausses ton intensité à l'entraînement",en:"You raise your training intensity"}, effect:{athleticism:3, scoring:2, morale:-2}},
+    {label:{fr:"Tu l'aides à progresser malgré tout",en:"You help him improve anyway"}, effect:{playmaking:3, popularity:2, morale:3}},
+  ]},
+  {tag:{fr:"Mental",en:"Mindset"}, title:{fr:"Passage à vide en cours de saison",en:"A mid-season slump"}, text:{fr:"Tes performances chutent pendant quelques semaines.",en:"Your performance drops for a few weeks."}, choices:[
+    {label:{fr:"Tu consultes un préparateur mental",en:"You see a mental performance coach"}, effect:{morale:6}},
+    {label:{fr:"Tu redoubles les heures de gym, sans relâche",en:"You grind extra hours in the gym, relentlessly"}, effect:{athleticism:2, scoring:2, morale:-4}},
+  ]},
+  {tag:{fr:"Chimie",en:"Team chemistry"}, title:{fr:"Arrivée d'une superstar dans l'effectif",en:"A superstar joins the roster"}, text:{fr:"La franchise recrute un joueur au profil proche du tien.",en:"The franchise signs a player with a similar profile to yours."}, choices:[
+    {label:{fr:"Tu adaptes ton jeu pour la complémentarité",en:"You adapt your game for balance"}, effect:{playmaking:4, scoring:-2}},
+    {label:{fr:"Tu défends ton statut sur le terrain",en:"You defend your status on the court"}, effect:{scoring:3, morale:-3}},
+  ]},
+  {tag:{fr:"Fin de saison",en:"Season end"}, title:{fr:"Bilan individuel avec le coach",en:"Season review with the coach"}, text:{fr:"Un entretien de fin de saison pour faire le point.",en:"An end-of-season meeting to take stock."}, choices:[
+    {label:{fr:"Tu demandes un rôle offensif plus important",en:"You ask for a bigger offensive role"}, effect:{scoring:3}},
+    {label:{fr:"Tu demandes à progresser défensivement",en:"You ask to improve defensively"}, effect:{defense:3}},
+    {label:{fr:"Tu demandes simplement de la stabilité",en:"You simply ask for stability"}, effect:{morale:4}},
+  ]},
+  {tag:{fr:"Agent",en:"Agent"}, title:{fr:"Ton agent te propose une réorientation d'image",en:"Your agent proposes an image rebrand"}, text:{fr:"Il veut repositionner ta marque personnelle.",en:"He wants to reposition your personal brand."}, choices:[
+    {label:{fr:"Tu te lances dans une ligne de sneakers",en:"You launch a sneaker line"}, effect:{popularity:6, morale:1}},
+    {label:{fr:"Tu restes focalisé uniquement sur le jeu",en:"You stay focused purely on the game"}, effect:{scoring:2, morale:2}},
+  ]},
+  {tag:{fr:"Technique",en:"Technique"}, title:{fr:"Un spécialiste du tir t'approche",en:"A shooting specialist reaches out"}, text:{fr:"Un coach privé propose de retravailler ta mécanique de tir.",en:"A private shooting coach offers to rework your shot mechanics."}, choices:[
+    {label:{fr:"Tu acceptes et remets tout à plat",en:"You agree and rebuild from scratch"}, effect:{scoring:6, morale:-2}},
+    {label:{fr:"Tu ajustes juste quelques détails",en:"You just tweak a few details"}, effect:{scoring:3}},
+  ]},
+  {tag:{fr:"Phys",en:"Physical"}, title:{fr:"Récupération physique",en:"Physical recovery"}, text:{fr:"Une période de double programme épuise ton corps en novembre.",en:"A stretch of back-to-backs is draining you in November."}, choices:[
+    {label:{fr:"Tu joues tous les matchs malgré tout",en:"You play every game regardless"}, effect:{scoring:2, morale:-2}, injuryRisk:6},
+    {label:{fr:"Tu demandes au staff de te gérer",en:"You ask the staff to manage your minutes"}, effect:{morale:3, athleticism:1}},
+  ]},
+  {tag:{fr:"Média",en:"Media"}, title:{fr:"Podcast viral sur toi",en:"Viral podcast about you"}, text:{fr:"Un épisode de podcast fait le buzz en analysant ta carrière.",en:"A podcast episode goes viral breaking down your career."}, choices:[
+    {label:{fr:"Tu participas à l'émission pour répondre",en:"You go on the show to respond"}, effect:{popularity:5, morale:1}},
+    {label:{fr:"Tu ignores et laisses le buzz retomber",en:"You ignore it and let the buzz fade"}, effect:{morale:2}},
+    {label:{fr:"Tu postes une réponse cinglante en story",en:"You fire back with a story post"}, effect:{popularity:3, morale:-2}},
+  ]},
+  {tag:{fr:"Vestiaire",en:"Locker room"}, minAge:20, title:{fr:"Conflit avec une star de l'effectif",en:"Conflict with a star teammate"}, text:{fr:"Un désaccord avec la tête d'affiche de l'équipe éclate en public.",en:"A falling-out with the team's star player spills into the open."}, choices:[
+    {label:{fr:"Tu règles ça en tête-à-tête",en:"You settle it one-on-one"}, effect:{morale:3, playmaking:1}},
+    {label:{fr:"Tu prends position publiquement",en:"You take a public stand"}, effect:{popularity:4, morale:-3}},
+  ]},
+  {tag:{fr:"Phys",en:"Physical"}, title:{fr:"Programme estival avec un préparateur NBA",en:"Off-season program with an NBA trainer"}, text:{fr:"Un des meilleurs préparateurs de la ligue te propose un programme sur mesure.",en:"One of the best trainers in the league offers you a custom program."}, choices:[
+    {label:{fr:"Tu suis le programme intégral 3 mois",en:"You commit to the full 3-month program"}, effect:{athleticism:6, morale:2}},
+    {label:{fr:"Tu adaptes selon tes propres ressentis",en:"You adapt it to your own feel"}, effect:{scoring:3, athleticism:2}},
+  ]},
+  {tag:{fr:"Presse",en:"Press"}, title:{fr:"Biopic sur ta vie annoncé",en:"Biopic about your life announced"}, text:{fr:"Un réalisateur veut raconter ton parcours au cinéma.",en:"A filmmaker wants to tell your story on the big screen."}, choices:[
+    {label:{fr:"Tu approuves et participes au tournage",en:"You approve and participate in the shoot"}, effect:{popularity:7, morale:2}},
+    {label:{fr:"Tu bloques le projet pour préserver ta vie privée",en:"You block the project to preserve your privacy"}, effect:{morale:3}},
+  ]},
+  {tag:{fr:"Team",en:"Team"}, title:{fr:"Vote des joueurs pour le meilleur coéquipier",en:"Players vote for best teammate"}, text:{fr:"Le syndicat des joueurs organise un vote interne de popularité.",en:"The players union organizes an internal popularity vote."}, choices:[
+    {label:{fr:"Tu fais campagne discrètement",en:"You quietly campaign"}, effect:{popularity:4, morale:1}},
+    {label:{fr:"Tu t'en fous et restes focus sur ton jeu",en:"You don't care and stay focused on your game"}, effect:{scoring:2}},
+  ]},
+  {tag:{fr:"Perso",en:"Personal"}, title:{fr:"Tu deviens père",en:"You become a father"}, text:{fr:"Une nouvelle vie change tes priorités et ta perspective.",en:"A new life changes your priorities and perspective."}, choices:[
+    {label:{fr:"Tu trouves une nouvelle motivation profonde",en:"You find a whole new deep motivation"}, effect:{morale:8, scoring:1}},
+    {label:{fr:"Le rythme de la NBA pèse plus lourd",en:"The NBA grind weighs heavier now"}, effect:{morale:3, athleticism:-1}},
+  ]},
+  {tag:{fr:"Rival",en:"Rival"}, minAge:21, title:{fr:"Classement du magazine ESPN",en:"ESPN magazine ranking"}, text:{fr:"Tu es classé dans un top 20 très discuté des meilleurs joueurs de ta génération.",en:"You're ranked in a highly debated top 20 of best players of your generation."}, choices:[
+    {label:{fr:"Tu affiches l'article dans le vestiaire",en:"You post the article in the locker room"}, effect:{morale:3, popularity:2}},
+    {label:{fr:"Tu utilises le classement comme carburant",en:"You use the ranking as fuel"}, effect:{scoring:4, morale:2}},
+    {label:{fr:"Tu critiques le classement en interview",en:"You criticize the ranking in an interview"}, effect:{popularity:3, morale:-2}},
+  ]},
+  {tag:{fr:"Récup",en:"Recovery"}, title:{fr:"Innovation médicale proposée",en:"Medical innovation proposed"}, text:{fr:"L'équipe médicale propose un nouveau protocole de récupération par cryothérapie.",en:"The medical team proposes a new cryo recovery protocol."}, choices:[
+    {label:{fr:"Tu adoptes le protocole à fond",en:"You fully adopt the protocol"}, effect:{athleticism:4, injuryRisk:-4}},
+    {label:{fr:"Tu testes prudemment puis décides",en:"You test cautiously then decide"}, effect:{morale:2, athleticism:2}},
+  ]},
+  {tag:{fr:"Coach",en:"Coach"}, minAge:26, title:{fr:"Le coach veut te faire changer de poste",en:"The coach wants to change your position"}, text:{fr:"Une nouvelle philosophie tactique implique que tu joues un cran plus bas.",en:"A new tactical philosophy means you'd slide down one position."}, choices:[
+    {label:{fr:"Tu acceptes pour le bien collectif",en:"You accept for the team's sake"}, effect:{playmaking:3, defense:2, morale:-1}},
+    {label:{fr:"Tu refuses et défends ton poste naturel",en:"You refuse and defend your natural position"}, effect:{morale:2, scoring:1}},
+  ]},
+  {tag:{fr:"Voyage",en:"Travel"}, title:{fr:"Match sur la scène internationale",en:"International showcase game"}, text:{fr:"La NBA organise un match de préparation en Europe, tu es sélectionné.",en:"The NBA organizes a preseason game in Europe and you're selected."}, choices:[
+    {label:{fr:"Tu t'impliques à fond dans l'événement",en:"You throw yourself into the event"}, effect:{popularity:5, morale:3}},
+    {label:{fr:"Tu gardes le focus sur la saison qui vient",en:"You keep focus on the upcoming season"}, effect:{scoring:2, morale:1}},
+  ]},
+  {tag:{fr:"Finance",en:"Finance"}, minAge:24, title:{fr:"Tu investis dans une franchise de sport",en:"You invest in a sports franchise"}, text:{fr:"Une opportunité d'investissement hors basketball se présente.",en:"A business opportunity outside basketball appears."}, choices:[
+    {label:{fr:"Tu te lances comme investisseur actif",en:"You dive in as an active investor"}, effect:{popularity:4, morale:3}},
+    {label:{fr:"Tu attends la fin de ta carrière pour y penser",en:"You wait until retirement to think about it"}, effect:{morale:2}},
+  ]},
+  {tag:{fr:"Coach",en:"Coach"}, title:{fr:"Changement d'entraîneur en cours de saison",en:"Mid-season coaching change"}, text:{fr:"Le coach principal est limogé. Un adjoint prend les rênes jusqu'à la fin de la saison.",en:"The head coach is fired. An assistant takes over until season's end."}, choices:[
+    {label:{fr:"Tu t'adaptes immédiatement au nouveau style",en:"You adapt immediately to the new style"}, effect:{morale:2, defense:2}},
+    {label:{fr:"Tu prends les choses en main offensivement",en:"You take matters into your own hands offensively"}, effect:{scoring:4, morale:-2}},
+    {label:{fr:"Tu tires profit de l'instabilité pour te mettre en valeur",en:"You use the instability to stand out"}, effect:{popularity:3, scoring:2}},
+  ]},
+];
+
+/* Playoff-specific event pool */
+const PLAYOFF_EVENTS = [
+  {tag:{fr:"Playoffs",en:"Playoffs"}, title:{fr:"Série serrée, match 7",en:"Tight series, Game 7"}, text:{fr:"Un match couperet décide de la qualification.",en:"A win-or-go-home game decides the series."}, choices:[
+    {label:{fr:"Tu joues quitte ou double sur chaque action",en:"You go all-in on every possession"}, risky:{chance:0.5, onSuccess:{scoring:6, morale:6, advance:15}, onFail:{scoring:-1, morale:-4, advance:-10}}},
+    {label:{fr:"Tu joues la sécurité et le collectif",en:"You play it safe and trust the team"}, effect:{playmaking:3, morale:2}, advance:5},
+  ]},
+  {tag:{fr:"Playoffs",en:"Playoffs"}, title:{fr:"L'adversaire double sur toi",en:"The opponent doubles you"}, text:{fr:"En playoffs, la défense se resserre fortement.",en:"In the playoffs, the defense tightens considerably."}, choices:[
+    {label:{fr:"Tu forces les tirs difficiles",en:"You force tough shots"}, risky:{chance:0.4, onSuccess:{scoring:5, advance:10}, onFail:{scoring:-1, morale:-4, advance:-8}}},
+    {label:{fr:"Tu fais confiance à tes coéquipiers",en:"You trust your teammates"}, effect:{playmaking:4, morale:2}, advance:6},
+  ]},
+  {tag:{fr:"Playoffs",en:"Playoffs"}, title:{fr:"Fatigue physique en série",en:"Physical fatigue in the series"}, text:{fr:"L'enchaînement des matchs pèse sur ton corps.",en:"The back-to-back games are taking a toll on your body."}, choices:[
+    {label:{fr:"Tu joues à fond malgré la fatigue",en:"You push through despite the fatigue"}, effect:{athleticism:-2, scoring:2}, injuryRisk:8, advance:8},
+    {label:{fr:"Tu gères ton énergie sur la durée",en:"You manage your energy over time"}, effect:{morale:3}, advance:4},
+  ]},
+  {tag:{fr:"Playoffs",en:"Playoffs"}, title:{fr:"La pression médiatique monte",en:"Media pressure is rising"}, text:{fr:"Toute la ville attend une qualification.",en:"The whole city expects you to advance."}, choices:[
+    {label:{fr:"Tu assumes la pression publiquement",en:"You embrace the pressure publicly"}, effect:{popularity:5, morale:-3}, advance:5},
+    {label:{fr:"Tu restes isolé de tout ce bruit médiatique",en:"You stay isolated from the media noise"}, effect:{morale:4}, advance:5},
+  ]},
+  {tag:{fr:"Playoffs",en:"Playoffs"}, title:{fr:"Le coach change son plan de jeu",en:"The coach changes the game plan"}, text:{fr:"Un ajustement tactique surprend tout le monde avant le match clé.",en:"A tactical adjustment surprises everyone before the key game."}, choices:[
+    {label:{fr:"Tu appliques le plan à la lettre",en:"You follow the plan to the letter"}, effect:{defense:3}, advance:7},
+    {label:{fr:"Tu improvises selon tes sensations",en:"You improvise based on instinct"}, risky:{chance:0.5, onSuccess:{scoring:5, advance:12}, onFail:{scoring:-2, morale:-5, advance:-8}}},
+  ]},
+];
+
+const PLAYOFF_FLAVORS = {
+  advance:{fr:[
+    "Malgré une opposition coriace, {team} arrache la qualification dans la douleur.",
+    "Un money-time solide permet à {team} de passer au tour suivant.",
+    "{team} survit à une série à rebondissements et poursuit l'aventure.",
+    "Portée par le collectif, {team} valide son billet pour la suite.",
+    "{team} s'impose dans un chaudron hostile et continue sa route vers le titre.",
+  ], en:[
+    "Despite tough opposition, {team} grinds out the series win.",
+    "A clutch fourth quarter sends {team} through to the next round.",
+    "{team} survives a rollercoaster series and keeps the run alive.",
+    "Carried by the whole roster, {team} punches its ticket to the next round.",
+    "{team} silences a hostile crowd and marches on toward the title.",
+  ]},
+  eliminated:{fr:[
+    "Malgré une belle prestation, {team} craque sur la toute dernière possession.",
+    "Le money-time est cruel : {team} s'incline d'un souffle.",
+    "Une défense de fer adverse referme la série face à {team}.",
+    "{team} s'incline dans une ambiance électrique, la tête haute.",
+    "Un tir manqué à la dernière seconde scelle l'élimination de {team}.",
+    "La série bascule en quelques possessions, {team} est éliminé sans démériter.",
+  ], en:[
+    "Despite a strong showing, {team} comes up short on the final possession.",
+    "Crunch time is cruel: {team} falls by the narrowest of margins.",
+    "A stifling opposing defense closes out the series against {team}.",
+    "{team} exits with heads held high after a thrilling series.",
+    "A missed shot at the buzzer seals the elimination of {team}.",
+    "The series swings in a handful of possessions, and {team} is eliminated.",
+  ]},
+  champion:{fr:[
+    "{team} soulève le trophée sous les confettis : une saison de légende !",
+    "Après un money-time héroïque, {team} est sacré champion NBA !",
+    "{team} boucle une série épique et décroche enfin le titre suprême !",
+    "La ville explose de joie : {team} est championne NBA !",
+  ], en:[
+    "{team} lifts the trophy under a shower of confetti — a legendary season!",
+    "After a heroic final stretch, {team} is crowned NBA champion!",
+    "{team} closes out an epic series and finally claims the ultimate title!",
+    "The whole city erupts: {team} are NBA champions!",
+  ]},
+};
+
+const MATCH_MOMENTS = [
+  {title:{fr:"Rythme d'entrée de match",en:"Opening tempo"}, text:{fr:"Le coup d'envoi est donné, les organismes sont encore froids.",en:"Tip-off is done, bodies are still warming up."}, choices:[
+    {label:{fr:"Je pousse le rythme dès le départ",en:"I push the tempo from the start"}, chance:0.55, success:{you:17,opp:13,effect:{scoring:2}}, fail:{you:12,opp:16,effect:{morale:-2}}},
+    {label:{fr:"Je fais monter l'équipe en douceur",en:"I ease the team into it"}, chance:0.65, success:{you:14,opp:12,effect:{playmaking:1,morale:1}}, fail:{you:13,opp:14,effect:{}}},
+  ]},
+  {title:{fr:"L'écart se creuse",en:"The gap widens"}, text:{fr:"L'adversaire enchaîne les paniers, il faut réagir tout de suite.",en:"The opponent is on a run, you need to respond right now."}, choices:[
+    {label:{fr:"Je prends mes tirs à tout prix",en:"I take my shots no matter what"}, chance:0.5, success:{you:16,opp:8,effect:{scoring:2}}, fail:{you:8,opp:14,effect:{morale:-2}}},
+    {label:{fr:"Je fais tourner le ballon pour casser leur rythme",en:"I move the ball to break their rhythm"}, chance:0.6, success:{you:14,opp:10,effect:{playmaking:2}}, fail:{you:10,opp:13,effect:{}}},
+  ]},
+  {title:{fr:"Faute sifflée contre toi",en:"A foul called against you"}, text:{fr:"L'arbitre siffle une faute que tu juges sévère.",en:"The ref calls a foul you think was harsh."}, choices:[
+    {label:{fr:"Je conteste et je joue avec rage",en:"I protest and play with fire"}, chance:0.45, success:{you:15,opp:10,effect:{athleticism:2}}, fail:{you:8,opp:15,effect:{morale:-3}}},
+    {label:{fr:"Je reste calme et me concentre sur le jeu",en:"I stay calm and refocus on the game"}, chance:0.7, success:{you:13,opp:10,effect:{defense:1,morale:1}}, fail:{you:10,opp:13,effect:{}}},
+  ]},
+  {title:{fr:"Défense adverse étouffante",en:"Suffocating opposing defense"}, text:{fr:"L'adversaire multiplie les prises à deux sur toi.",en:"The opponent keeps sending double teams at you."}, choices:[
+    {label:{fr:"Je force le passage vers le panier",en:"I force my way to the rim"}, chance:0.5, success:{you:16,opp:12,effect:{athleticism:2}}, fail:{you:8,opp:14,effect:{morale:-2}}},
+    {label:{fr:"Je trouve le coéquipier démarqué",en:"I find the open teammate"}, chance:0.65, success:{you:14,opp:10,effect:{playmaking:2}}, fail:{you:10,opp:13,effect:{}}},
+  ]},
+  {title:{fr:"Temps mort stratégique",en:"Strategic timeout"}, text:{fr:"Le coach demande un temps mort pour ajuster le plan de jeu.",en:"The coach calls a timeout to adjust the game plan."}, choices:[
+    {label:{fr:"Je propose d'accélérer le rythme",en:"I suggest speeding up the pace"}, chance:0.55, success:{you:15,opp:12,effect:{scoring:1,athleticism:1}}, fail:{you:12,opp:14,effect:{}}},
+    {label:{fr:"Je propose de resserrer la défense",en:"I suggest tightening the defense"}, chance:0.6, success:{you:13,opp:8,effect:{defense:2}}, fail:{you:12,opp:13,effect:{}}},
+  ]},
+  {title:{fr:"Money time qui approche",en:"Crunch time approaching"}, text:{fr:"Les dernières minutes s'annoncent décisives.",en:"The final minutes are shaping up to be decisive."}, choices:[
+    {label:{fr:"Je demande le ballon dans les moments chauds",en:"I ask for the ball in the big moments"}, chance:0.5, success:{you:17,opp:12,effect:{scoring:2,popularity:2}}, fail:{you:10,opp:15,effect:{morale:-2}}},
+    {label:{fr:"Je fais confiance au collectif",en:"I trust the team"}, chance:0.65, success:{you:14,opp:12,effect:{playmaking:2,morale:1}}, fail:{you:12,opp:14,effect:{}}},
+  ]},
+  {title:{fr:"La fatigue s'installe",en:"Fatigue setting in"}, text:{fr:"Les organismes commencent à fatiguer en fin de match.",en:"Bodies are starting to tire late in the game."}, choices:[
+    {label:{fr:"Je puise dans mes réserves",en:"I dig into my reserves"}, chance:0.5, success:{you:15,opp:10,effect:{athleticism:1}}, fail:{you:8,opp:14,effect:{morale:-2}}},
+    {label:{fr:"Je gère mon effort intelligemment",en:"I manage my effort smartly"}, chance:0.65, success:{you:13,opp:10,effect:{defense:1}}, fail:{you:10,opp:13,effect:{}}},
+  ]},
+  {title:{fr:"Duel individuel décisif",en:"A decisive individual matchup"}, text:{fr:"Ton vis-à-vis direct hausse le ton et te met au défi.",en:"Your direct matchup raises his level and challenges you."}, choices:[
+    {label:{fr:"Je relève le défi frontalement",en:"I take the challenge head-on"}, chance:0.5, success:{you:16,opp:10,effect:{scoring:2}}, fail:{you:10,opp:15,effect:{morale:-2}}},
+    {label:{fr:"Je m'appuie sur le collectif pour le neutraliser",en:"I lean on the team to neutralize him"}, chance:0.6, success:{you:14,opp:10,effect:{defense:2}}, fail:{you:12,opp:13,effect:{}}},
+  ]},
+];
+
+const MATCH_FLAVORS = {
+  win:{fr:[
+    "Un money-time solide permet à {team} de repartir avec la victoire.",
+    "{team} tient bon dans les dernières secondes et l'emporte.",
+    "Portée par le collectif, {team} s'impose face à {opp}.",
+    "{team} gère parfaitement la fin de match et décroche la victoire.",
+  ], en:[
+    "A clutch finish sends {team} home with the win.",
+    "{team} holds on in the final seconds to take the victory.",
+    "Carried by the whole roster, {team} gets past {opp}.",
+    "{team} closes out the game cleanly for the win.",
+  ]},
+  loss:{fr:[
+    "Malgré une belle prestation, {team} craque sur la fin de match face à {opp}.",
+    "Le money-time est cruel : {team} s'incline d'un souffle.",
+    "{team} s'incline dans une ambiance électrique, la tête haute.",
+    "Un dernier tir manqué scelle la défaite de {team} face à {opp}.",
+  ], en:[
+    "Despite a strong showing, {team} comes up short late against {opp}.",
+    "Crunch time is cruel: {team} falls by the narrowest of margins.",
+    "{team} exits with heads held high after a thrilling game.",
+    "A missed shot at the buzzer seals the loss for {team}.",
+  ]},
+};
+
+const SEASON_TEXTS = {
+  elite:{fr:["Une saison de très haut niveau qui restera dans les mémoires des supporters.","Tu as porté ton équipe sur tes épaules match après match.","Les observateurs s'accordent : tu fais désormais partie de l'élite de la ligue."],
+          en:["An elite-level season that fans will remember for years.","You carried your team on your shoulders game after game.","Observers agree: you're now among the league's elite."]},
+  good:{fr:["Une saison solide qui confirme ta place parmi les joueurs importants de la ligue.","Tu as répondu présent dans les moments clés, sans forcément voler la vedette.","Une progression régulière qui rassure ta franchise sur ton potentiel."],
+        en:["A solid season confirming your place among the league's key players.","You showed up in key moments, without necessarily stealing the spotlight.","Steady progress that reassures your franchise about your potential."]},
+  average:{fr:["Une saison en dents de scie, entre bons matchs et passages à vide.","Tu restes un joueur utile, sans avoir explosé statistiquement.","Rien d'exceptionnel cette année, mais les fondations sont là pour progresser."],
+           en:["An up-and-down season, between good games and rough patches.","You remain a useful player, without a statistical breakout.","Nothing exceptional this year, but the foundations are there to grow."]},
+  poor:{fr:["Une saison compliquée marquée par le doute et les difficultés d'adaptation.","Les critiques ont été nombreuses autour de tes performances cette année.","Une année à oublier vite, avec l'espoir d'un rebond la saison prochaine."],
+        en:["A difficult season marked by doubt and struggles to adapt.","Criticism was frequent around your performances this year.","A year to forget quickly, with hope for a bounce-back next season."]},
+};
+
+const ROUND_NAMES = [
+  {fr:"Premier tour", en:"First Round"},
+  {fr:"Demi-finale de conférence", en:"Conference Semifinals"},
+  {fr:"Finale de conférence", en:"Conference Finals"},
+  {fr:"Finale NBA", en:"NBA Finals"},
+];
+
+/* ===================== STATE ===================== */
+let player = null;
+let currentSeasonEvents = [];
+let currentSeasonIndex = 0;
+let usedEventIds = new Set();
+let usedPlayoffIds = new Set();
+let draftProfileTags = [];
+let seasonQualifiesForPlayoffs = false;
+let playoffRound = 1;
+let playoffLog = [];
+let currentPlayoffEvents = [];
+let currentPlayoffIndex = 0;
+let currentPlayoffAdvanceScore = 0;
+let isDailyMode = false;
+
+function newPlayerBase(){
+  return {
+    name:"", country:null, position:null, personality:null, agent:null, team:null,
+    age:18,
+    attrs:{scoring:45, playmaking:45, defense:45, athleticism:45},
+    popularity:20, morale:60, injuryRisk:10,
+    careerStats:{totalPoints:0, totalAssists:0, totalBlocks:0, gamesPlayedSeasons:0, ratingSum:0, trophies:[]},
+    seasonsHistory:[]
+  };
+}
+
+/* ===================== NAV ===================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  const homeScreens = ['screen-home','screen-rules','screen-draft-suspense','screen-draft-reveal','screen-daily-summary'];
+  const btn = document.getElementById('back-home-btn');
+  if(btn) btn.style.display = homeScreens.includes(id) ? 'none' : 'block';
+}
+function goHomeFromAnywhere(){
+  if(confirm(lang==='fr' ? 'Retourner au menu ? Ta partie sera sauvegardée.' : 'Go back to menu? Your progress is saved.')){
+    saveGame && saveGame();
+    showScreen('screen-home');
+    document.getElementById('back-home-btn').style.display = 'none';
+    const saved = loadGame();
+    if(saved && saved.age < 43) document.getElementById('btn-continue').style.display = 'block';
+  }
+}
+/* ============ SAVE SLOTS ============ */
+let _currentSlot = null; // 's0','s1','s2','daily'
+function slotKey(s){ return 'hooplegend_save_'+(s||_currentSlot||'s0'); }
+function saveGame(){
+  if(!_currentSlot) return;
+  try{ localStorage.setItem(slotKey(), JSON.stringify(player)); }catch(e){}
+}
+function loadGame(slot){
+  try{
+    const k = 'hooplegend_save_'+(slot||_currentSlot||'s0');
+    const raw = localStorage.getItem(k);
+    if(raw) return JSON.parse(raw);
+    // legacy migration: try old key for s0
+    if((slot||'s0')==='s0'){
+      const leg = localStorage.getItem('hooplegend_save');
+      if(leg){ const p=JSON.parse(leg); localStorage.setItem('hooplegend_save_s0',leg); localStorage.removeItem('hooplegend_save'); return p; }
+    }
+  }catch(e){}
+  return null;
+}
+function clearSlot(slot){
+  try{ localStorage.removeItem(slotKey(slot)); }catch(e){}
+}
+function getSlotSummary(slot){
+  const d = loadGame(slot);
+  if(!d || !d.name) return null;
+  return { name:d.name, age:d.age, team:d.team, position:d.position };
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  applyStaticTranslations();
+  const hasAny = ['s0','s1','s2'].some(s=>!!getSlotSummary(s));
+  const cont = document.getElementById('btn-continue');
+  if(cont){ cont.style.display = hasAny ? 'block' : 'none'; }
+  renderBadgeGrid();
+  updateLifetimeDisplay();
+  checkDailyHint();
+});
+
+function continueCareer(){
+  // called from slot picker after slot is chosen
+  const saved = loadGame(_currentSlot);
+  if(!saved) return;
+  player = saved;
+  usedEventIds = new Set();
+  renderDilemmaScreenForNewSeason();
+}
+
+/* ===================== HELPERS ===================== */
+function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+function shuffle(arr,rng){ const r=rng||Math.random; for(let i=arr.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+function attrLabel(k){
+  const map = {
+    scoring:{fr:"Scoring",en:"Scoring"}, playmaking:{fr:"Passe",en:"Playmaking"}, defense:{fr:"Défense",en:"Defense"},
+    athleticism:{fr:"Athlétisme",en:"Athleticism"}, popularity:{fr:"Popularité",en:"Popularity"}, morale:{fr:"Moral",en:"Morale"},
+    money:{fr:"Finances",en:"Finances"}, injuryRisk:{fr:"Risque blessure",en:"Injury risk"}
+  };
+  return map[k] ? map[k][lang] : k;
+}
+function attrIcon(k){
+  return {scoring:"🎯", playmaking:"🧠", defense:"🛡️", athleticism:"⚡", popularity:"📣", morale:"❤️"}[k] || "🏀";
+}
+function applyEffect(effect){
+  if(!effect) return;
+  Object.entries(effect).forEach(([k,v])=>{
+    if(k==='popularity') player.popularity = clamp(player.popularity+v,0,100);
+    else if(k==='morale') player.morale = clamp(player.morale+v,0,100);
+    else if(k==='injuryRisk') player.injuryRisk = clamp(player.injuryRisk+v,0,90);
+    else if(k==='money'){}
+    else player.attrs[k] = clamp((player.attrs[k]||40)+v,0,99);
+  });
+}
+function hashString(str){ let h=0; for(let i=0;i<str.length;i++){ h = Math.imul(31,h)+str.charCodeAt(i)|0; } return h; }
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed>>>15, 1 | seed);
+    t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t;
+    return ((t ^ t>>>14) >>> 0) / 4294967296;
+  };
+}
+
+/* ===================== PROCEDURAL FACE (FIFA-style card) ===================== */
+function generateFace(seed){
+  const rng = mulberry32(seed);
+  const skinTones = ['#8d5524','#c68642','#e0ac69','#f1c27d','#ffdbac','#6b4226'];
+  const hairColors = ['#1a1a1a','#3b2417','#6b4423','#c9a227','#2f2f2f','#5b3a29'];
+  const hairStyles = ['short','bald','afro','fade','headband'];
+  return {
+    skin: skinTones[Math.floor(rng()*skinTones.length)],
+    hair: hairColors[Math.floor(rng()*hairColors.length)],
+    style: hairStyles[Math.floor(rng()*hairStyles.length)],
+  };
+}
+function faceSVG(face){
+  if(!face) return '';
+  const hairShape = {
+    short: `<path d="M8 22 Q32 2 56 22 L56 27 Q32 15 8 27 Z" fill="${face.hair}"/>`,
+    bald: ``,
+    afro: `<circle cx="32" cy="24" r="21" fill="${face.hair}"/>`,
+    fade: `<path d="M6 24 Q32 6 58 24 L58 20 Q32 10 6 20 Z" fill="${face.hair}"/>`,
+    headband: `<rect x="6" y="20" width="52" height="7" rx="3" fill="${face.hair}"/>`,
+  }[face.style] || '';
+  return `<svg viewBox="0 0 64 64" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    ${face.style==='afro' ? hairShape : ''}
+    <circle cx="32" cy="35" r="19" fill="${face.skin}"/>
+    ${face.style!=='afro' ? hairShape : ''}
+    <ellipse cx="25" cy="34" rx="2.1" ry="2.5" fill="#1a1a1a"/>
+    <ellipse cx="39" cy="34" rx="2.1" ry="2.5" fill="#1a1a1a"/>
+    <path d="M21 28 Q25 25 29 28" stroke="#1a1a1a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M35 28 Q39 25 43 28" stroke="#1a1a1a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M27 43 Q32 47 37 43" stroke="#3a2418" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function launchConfetti(count){
+  count = count || 60;
+  const layer = document.getElementById('confetti-layer');
+  const colors = ['#ff5e0e','#ff9248','#ffd166','#31d68a','#f5f2ec','#ffffff'];
+  for(let i=0;i<count;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random()*100)+'%';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration = (2.2+Math.random()*1.6)+'s';
+    piece.style.animationDelay = (Math.random()*0.5)+'s';
+    piece.style.transform = `rotate(${Math.random()*360}deg)`;
+    layer.appendChild(piece);
+    setTimeout(()=>{ piece.remove(); }, 4500);
+  }
+}
+
+/* ===================== CREATION FLOW (manual) ===================== */
+function startNewCareer(){
+  // called after slot is selected
+  isDailyMode = false;
+  player = newPlayerBase();
+  player.name = randomName();
+  player.face = generateFace(hashString(player.name+'-'+Date.now()+'-'+Math.random()));
+  renderCountryChoices();
+  showScreen('screen-country');
+}
+function openSlotPicker(mode){
+  const eyebrow = document.getElementById('slot-picker-eyebrow');
+  const title = document.getElementById('slot-picker-title');
+  if(mode==='new'){
+    eyebrow.textContent = lang==='fr' ? 'Nouveau joueur' : 'New player';
+    title.textContent = lang==='fr' ? 'Choisir un slot' : 'Choose a slot';
+  } else {
+    eyebrow.textContent = lang==='fr' ? 'Continuer' : 'Continue';
+    title.textContent = lang==='fr' ? 'Quelle carrière ?' : 'Which career?';
+  }
+  const grid = document.getElementById('slot-grid');
+  grid.innerHTML='';
+  ['s0','s1','s2'].forEach((slot,i)=>{
+    const info = getSlotSummary(slot);
+    const div = document.createElement('div');
+    div.className = 'slot-card' + (info?' occupied':'');
+    const numEl = `<div class="slot-num">${i+1}</div>`;
+    const infoEl = info
+      ? `<div class="slot-info"><b>${info.name}</b><span>${info.team} · ${info.position} · ${lang==='fr'?'':'' }${info.age} ${lang==='fr'?'ans':'yo'}</span></div>`
+      : `<div class="slot-info"><span class="slot-empty">${lang==='fr'?'Slot vide':'Empty slot'}</span></div>`;
+    const chevron = `<span style="color:var(--sub); font-size:18px;">›</span>`;
+    div.innerHTML = numEl + infoEl + chevron;
+    div.onclick = ()=>{
+      _currentSlot = slot;
+      if(mode==='new'){
+        clearSlot(slot);
+        startNewCareer();
+      } else {
+        if(!info){
+          // slot empty → start new career there
+          startNewCareer();
+        } else {
+          continueCareer();
+        }
+      }
+    };
+    grid.appendChild(div);
+  });
+  showScreen('screen-slot-picker');
+}
+function renderCountryChoices(){
+  const wrap = document.getElementById('country-choices');
+  wrap.innerHTML = '';
+  COUNTRIES.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='choice compact';
+    div.innerHTML = `<b><span class="flag">${c.flag}</span>${L(c.name)}</b>`;
+    div.onclick = ()=>{ player.country = L(c.name); applyEffect({[c.bonus]:10}); renderPositionChoices(); showScreen('screen-position'); };
+    wrap.appendChild(div);
+  });
+}
+function randomPickCountry(){ const c = COUNTRIES[Math.floor(Math.random()*COUNTRIES.length)]; player.country = L(c.name); applyEffect({[c.bonus]:10}); renderPositionChoices(); showScreen('screen-position'); }
+
+function renderPositionChoices(){
+  const wrap = document.getElementById('position-choices');
+  wrap.innerHTML='';
+  POSITIONS.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${p.icon} ${L(p.name)}</b><span>${L(p.desc)}</span>`;
+    div.onclick = ()=>{ player.position = L(p.name); player.positionId = p.id; applyEffect(p.bonus); renderPersonalityChoices(); showScreen('screen-personality'); };
+    wrap.appendChild(div);
+  });
+}
+function randomPickPosition(){ const p = POSITIONS[Math.floor(Math.random()*POSITIONS.length)]; player.position = L(p.name); player.positionId = p.id; applyEffect(p.bonus); renderPersonalityChoices(); showScreen('screen-personality'); }
+
+function renderPersonalityChoices(){
+  const wrap = document.getElementById('personality-choices');
+  wrap.innerHTML='';
+  PERSONALITIES.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${L(p.name)}</b><span>${L(p.desc)}</span>`;
+    div.onclick = ()=>{ player.personality = L(p.name); applyEffect(p.effect); startPredraft(); };
+    wrap.appendChild(div);
+  });
+}
+function randomPickPersonality(){ const p = PERSONALITIES[Math.floor(Math.random()*PERSONALITIES.length)]; player.personality = L(p.name); applyEffect(p.effect); startPredraft(); }
+
+function startPredraft(){
+  draftProfileTags = [];
+  document.getElementById('predraft1-title').textContent = L(PREDRAFT_Q1.title);
+  document.getElementById('predraft1-sub').textContent = L(PREDRAFT_Q1.sub);
+  const wrap = document.getElementById('predraft1-choices');
+  wrap.innerHTML='';
+  PREDRAFT_Q1.options.forEach(o=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${L(o.label)}</b>`;
+    div.onclick = ()=>{ draftProfileTags.push(...o.tags); startPredraft2(); };
+    wrap.appendChild(div);
+  });
+  showScreen('screen-predraft1');
+}
+function randomPickPredraft1(){ const o = PREDRAFT_Q1.options[Math.floor(Math.random()*PREDRAFT_Q1.options.length)]; draftProfileTags.push(...o.tags); startPredraft2(); }
+
+function startPredraft2(){
+  document.getElementById('predraft2-title').textContent = L(PREDRAFT_Q2.title);
+  document.getElementById('predraft2-sub').textContent = L(PREDRAFT_Q2.sub);
+  const wrap = document.getElementById('predraft2-choices');
+  wrap.innerHTML='';
+  PREDRAFT_Q2.options.forEach(o=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${L(o.label)}</b>`;
+    div.onclick = ()=>{ draftProfileTags.push(...o.tags); resolveDraftAndReveal(); };
+    wrap.appendChild(div);
+  });
+  showScreen('screen-predraft2');
+}
+function randomPickPredraft2(){ const o = PREDRAFT_Q2.options[Math.floor(Math.random()*PREDRAFT_Q2.options.length)]; draftProfileTags.push(...o.tags); resolveDraftAndReveal(); }
+
+function resolveDraftAndReveal(){
+  const weighted = [];
+  TEAMS.forEach(tm=>{
+    let weight = 1;
+    tm.tags.forEach(tag=>{ if(draftProfileTags.includes(tag)) weight += 2; });
+    for(let i=0;i<weight;i++) weighted.push(tm);
+  });
+  const picked = weighted[Math.floor(Math.random()*weighted.length)];
+  player.team = picked.name;
+  const flavors = lang==='fr' ? [
+    `Les ${picked.name} misent sur toi pour construire l'avenir de la franchise.`,
+    `Tu rejoins les ${picked.name}, prêt à écrire ta légende.`,
+    `Les ${picked.name} t'accueillent avec de grandes attentes.`,
+    `Nouveau chapitre : direction les ${picked.name}.`,
+  ] : [
+    `The ${picked.name} are betting on you to build the franchise's future.`,
+    `You join the ${picked.name}, ready to write your legend.`,
+    `The ${picked.name} welcome you with high expectations.`,
+    `New chapter: you're headed to the ${picked.name}.`,
+  ];
+  window._draftFlavor = flavors[Math.floor(Math.random()*flavors.length)];
+  window._draftPickedName = picked.name;
+  startDraftCountdown();
+}
+function startDraftCountdown(){
+  let n = 3;
+  const numEl = document.getElementById('draft-countdown-num');
+  numEl.textContent = n;
+  numEl.style.animation = 'none'; void numEl.offsetWidth; numEl.style.animation = '';
+  showScreen('screen-draft-suspense');
+  const timer = setInterval(()=>{
+    n--;
+    if(n>0){
+      numEl.textContent = n;
+      numEl.style.animation = 'none'; void numEl.offsetWidth; numEl.style.animation = '';
+    } else {
+      clearInterval(timer);
+      showDraftRevealFinal();
+    }
+  }, 800);
+}
+function showDraftRevealFinal(){
+  document.getElementById('draft-team-name').textContent = window._draftPickedName;
+  document.getElementById('draft-team-flavor').textContent = window._draftFlavor;
+  const colors = TEAM_COLORS[window._draftPickedName] || ['#333333','#555555'];
+  document.getElementById('draft-jersey-banner').style.background = `linear-gradient(135deg, ${colors[0]}, ${colors[1]})`;
+  document.getElementById('draft-face').innerHTML = faceSVG(player.face);
+  showScreen('screen-draft-reveal');
+  launchConfetti(28);
+  earnDraftBadge();
+}
+
+function beginCareerLoop(){
+  player.age = 18;
+  saveGame();
+  renderDilemmaScreenForNewSeason();
+}
+
+/* ===================== DAILY CHALLENGE ===================== */
+function startDailyCareer(){
+  isDailyMode = true;
+  _currentSlot = 'daily';
+  const dateSeed = new Date().toISOString().slice(0,10);
+  const rng = mulberry32(hashString(dateSeed));
+  player = newPlayerBase();
+  player.name = randomName(rng);
+  player.face = generateFace(hashString(player.name+'-daily'));
+
+  const c = COUNTRIES[Math.floor(rng()*COUNTRIES.length)];
+  player.country = L(c.name); applyEffect({[c.bonus]:10});
+  const p = POSITIONS[Math.floor(rng()*POSITIONS.length)];
+  player.position = L(p.name); player.positionId = p.id; applyEffect(p.bonus);
+  const pers = PERSONALITIES[Math.floor(rng()*PERSONALITIES.length)];
+  player.personality = L(pers.name); applyEffect(pers.effect);
+  draftProfileTags = [];
+  const o1 = PREDRAFT_Q1.options[Math.floor(rng()*PREDRAFT_Q1.options.length)];
+  draftProfileTags.push(...o1.tags);
+  const o2 = PREDRAFT_Q2.options[Math.floor(rng()*PREDRAFT_Q2.options.length)];
+  draftProfileTags.push(...o2.tags);
+
+  const recap = document.getElementById('daily-recap');
+  recap.innerHTML = `
+    <div class="stat-row" style="margin-bottom:10px;">
+      <div class="stat-box"><b>${c.flag}</b><span>${L(c.name)}</span></div>
+      <div class="stat-box"><b>${p.icon}</b><span>${L(p.name)}</span></div>
+    </div>
+    <p><b style="color:var(--text)">${player.name}</b> — ${L(pers.name)}</p>
+  `;
+  showScreen('screen-daily-summary');
+}
+
+/* ===================== SEASON LOOP ===================== */
+function renderDilemmaScreenForNewSeason(){
+  seasonQualifiesForPlayoffs = false;
+  if(player.age < 27){
+    const attrs = ['scoring','playmaking','defense','athleticism'];
+    const boostAttr = attrs[Math.floor(Math.random()*attrs.length)];
+    applyEffect({[boostAttr]: 3});
+  }
+  currentSeasonEvents = pickSeasonEvents();
+  currentSeasonIndex = 0;
+  renderCurrentDilemma();
+}
+function pickSeasonEvents(){
+  const count = 1 + Math.floor(Math.random()*2); // 1 or 2
+  const eligible = EVENTS.filter(e=>!e.minAge || player.age >= e.minAge);
+  let pool = eligible.filter(e=>!usedEventIds.has(e.title.fr));
+  if(pool.length < count){ usedEventIds = new Set(); pool = [...eligible]; }
+  const picked = shuffle([...pool]).slice(0,count);
+  picked.forEach(p=>usedEventIds.add(p.title.fr));
+  return picked;
+}
+function renderCurrentDilemma(){
+  const ev = currentSeasonEvents[currentSeasonIndex];
+  document.getElementById('dilemma-hud').innerHTML = hudHtml();
+  document.getElementById('dilemma-tag').textContent = L(ev.tag);
+  document.getElementById('dilemma-title').textContent = L(ev.title);
+  document.getElementById('dilemma-text').textContent = L(ev.text);
+  const wrap = document.getElementById('dilemma-choices');
+  wrap.innerHTML='';
+  ev.choices.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${L(c.label)}</b>`;
+    div.onclick = ()=> resolveDilemmaChoice(c, false);
+    wrap.appendChild(div);
+  });
+  showScreen('screen-dilemma');
+}
+function hudHtml(){
+  const initials = player.name.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+  const a = player.attrs;
+  const levelPct = clamp(Math.round(((a.scoring+a.playmaking+a.defense+a.athleticism)/4/99)*100), 0, 100);
+  const moralePct = clamp(Math.round(player.morale), 0, 100);
+  const moraleColor = moralePct<40 ? 'var(--bad)' : (moralePct<65 ? 'var(--gold)' : 'var(--good)');
+  const levelLabel = lang==='fr' ? 'Niveau' : 'Level';
+  const moraleLabel = lang==='fr' ? 'Moral' : 'Morale';
+  const countryObj = COUNTRIES.find(c=>L(c.name)===player.country);
+  const flag = countryObj ? countryObj.flag : '';
+  return `<div class="hud-top">
+    <div class="avatar">${initials}</div>
+    <div class="info"><b>${player.name}</b><span>${player.team} · ${player.position} · ${flag} ${player.country}</span></div>
+    <div class="age">${player.age}<small>${lang==='fr'?'ANS':'YRS'}</small></div>
+    </div>
+    <div class="hud-bars">
+      <div class="hud-bar-item">
+        <div class="hud-bar-label"><span>⭐ ${levelLabel}</span><b>${levelPct}</b></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:${levelPct}%; background:var(--orange2);"></div></div>
+      </div>
+      <div class="hud-bar-item">
+        <div class="hud-bar-label"><span>❤️ ${moraleLabel}</span><b>${moralePct}</b></div>
+        <div class="hud-bar-track"><div class="hud-bar-fill" style="width:${moralePct}%; background:${moraleColor};"></div></div>
+      </div>
+    </div>`;
+}
+
+function resolveDilemmaChoice(choice, isPlayoff){
+  let effect = choice.effect;
+  let success = null;
+  if(choice.risky){
+    success = Math.random() < choice.risky.chance;
+    effect = success ? choice.risky.onSuccess : choice.risky.onFail;
+  }
+  const gained = [];
+  let sum = 0;
+  if(effect){
+    Object.entries(effect).forEach(([k,v])=>{
+      if(k==='advance') return;
+      sum += v;
+      if(k==='popularity'){ player.popularity = clamp(player.popularity+v,0,100); }
+      else if(k==='morale'){ player.morale = clamp(player.morale+v,0,100); }
+      else{ player.attrs[k] = clamp((player.attrs[k]||40)+v,0,99); }
+      if(v!==0) gained.push({key:k, val:v});
+    });
+  }
+  if(choice.injuryRisk){ player.injuryRisk = clamp(player.injuryRisk + choice.injuryRisk, 0, 90); }
+
+  if(isPlayoff){
+    let advance = 0;
+    if(choice.risky){ advance = success ? (choice.risky.onSuccess.advance||0) : (choice.risky.onFail.advance||0); }
+    else if(choice.advance){ advance = choice.advance; }
+    currentPlayoffAdvanceScore += advance;
+  }
+
+  renderEffectScreen(gained, sum, success, choice.risky);
+}
+
+function renderEffectScreen(gained, sum, success, wasRisky){
+  const banner = document.getElementById('effect-banner');
+  const icon = document.getElementById('effect-icon');
+  const headline = document.getElementById('effect-headline');
+  const sub = document.getElementById('effect-text');
+  banner.className = 'effect-banner ' + (sum>2?'pos':(sum<-2?'neg':'neu'));
+
+  let icons = ['🏀','🔥','⚡','📣'];
+  if(wasRisky){ icon.textContent = success ? '✅' : '❌'; }
+  else{ icon.textContent = icons[Math.floor(Math.random()*icons.length)]; }
+
+  if(wasRisky){
+    headline.textContent = success ? (lang==='fr'?'Ça passe !':'It works!') : (lang==='fr'?'Ça ne passe pas...':'It doesn\'t work...');
+  } else {
+    headline.textContent = sum>2 ? (lang==='fr'?'Bonne décision':'Good call') : (sum<-2 ? (lang==='fr'?'Décision coûteuse':'Costly decision') : (lang==='fr'?'Décision neutre':'Neutral call'));
+  }
+  const flavorsPos = lang==='fr' ? ["Le vestiaire salue ta décision.","Les supporters valident ton choix.","Ton staff technique apprécie."] : ["The locker room approves.","Fans back your decision.","Your staff appreciates it."];
+  const flavorsNeg = lang==='fr' ? ["Cette décision fait grincer des dents.","Les critiques fusent dans les médias.","Le vestiaire reste sceptique."] : ["This decision raises eyebrows.","Criticism follows in the media.","The locker room stays skeptical."];
+  const flavorsNeu = lang==='fr' ? ["La décision passe presque inaperçue.","Rien de marquant, la saison continue."] : ["The decision goes mostly unnoticed.","Nothing major, the season rolls on."];
+  sub.textContent = sum>2 ? flavorsPos[Math.floor(Math.random()*flavorsPos.length)] : (sum<-2 ? flavorsNeg[Math.floor(Math.random()*flavorsNeg.length)] : flavorsNeu[Math.floor(Math.random()*flavorsNeu.length)]);
+
+  const badgeWrap = document.getElementById('effect-badges');
+  badgeWrap.innerHTML='';
+  gained.forEach(g=>{
+    const b = document.createElement('div');
+    b.className = 'badge ' + (g.val>0?'pos':'neg');
+    b.textContent = `${attrIcon(g.key)} ${g.val>0?'+':''}${g.val} ${attrLabel(g.key)}`;
+    badgeWrap.appendChild(b);
+  });
+
+  const mini = document.getElementById('effect-mini');
+  mini.innerHTML='';
+  [['scoring','🎯'],['playmaking','🧠'],['defense','🛡️'],['athleticism','⚡']].forEach(([k,ic])=>{
+    const box = document.createElement('div');
+    box.className='mini-stat';
+    box.innerHTML = `<b>${player.attrs[k]}</b><span>${ic} ${attrLabel(k)}</span>`;
+    mini.appendChild(box);
+  });
+
+  showScreen('screen-effect');
+}
+
+function afterEffectContinue(){
+  if(matchState){
+    matchState.stage++;
+    if(matchState.stage < matchState.maxStages){ playMatchStage(); }
+    else{ finishMatch(); }
+    return;
+  }
+  currentSeasonIndex++;
+  if(currentSeasonIndex < currentSeasonEvents.length){
+    renderCurrentDilemma();
+  } else {
+    startSeasonMatchSequence();
+  }
+}
+
+/* ===================== TENSE MATCH SYSTEM ===================== */
+let matchState = null;
+let seasonMatchStep = 0;
+
+function pickOpponentName(playoffRoundNum){
+  // For playoff rounds 1-3: same conference. Finals (round 4): opposite conference.
+  const myTeam = TEAMS.find(t=>t.name===player.team);
+  const myConf = myTeam ? myTeam.conf : 'east';
+  let pool;
+  if(playoffRoundNum && playoffRoundNum < 4){
+    pool = TEAMS.filter(t=>t.name!==player.team && t.conf===myConf);
+  } else if(playoffRoundNum===4){
+    pool = TEAMS.filter(t=>t.name!==player.team && t.conf!==myConf);
+  } else {
+    pool = TEAMS.filter(t=>t.name!==player.team); // regular season: any team
+  }
+  if(!pool.length) pool = TEAMS.filter(t=>t.name!==player.team);
+  return pool[Math.floor(Math.random()*pool.length)].name;
+}
+function nbaBase(){ return 78 + Math.floor(Math.random()*12); } // starting score per team (~78-90 before key moments)
+function estimateRatingFromAttrs(){
+  const a = player.attrs;
+  const avg = (a.scoring+a.playmaking+a.defense+a.athleticism)/4;
+  return (avg/99)*10;
+}
+function simulateSilentGames(n){
+  const estRating = estimateRatingFromAttrs();
+  const winProb = clamp(0.3 + (estRating-5)*0.08, 0.15, 0.85);
+  for(let i=0;i<n;i++){
+    if(Math.random() < winProb) player.seasonRecord.wins++;
+    else player.seasonRecord.losses++;
+  }
+}
+function startSeasonMatchSequence(){
+  player.seasonRecord = {wins:0, losses:0};
+  seasonMatchStep = 0;
+  simulateSilentGames(16); // simulate first chunk silently
+  showSimInterstitial('pre-match', ()=> startImportantMatch('season', 1));
+}
+function continueSeasonAfterMatch(){
+  simulateSilentGames(8); // simulate remaining games after the key match
+  showSimInterstitial('post-match', ()=> simulateSeasonAndShowSummary());
+}
+
+const SIM_MESSAGES_FR = [
+  ["La saison bat son plein...", "Ton équipe enchaîne les matchs en déplacement."],
+  ["Décembre chargé...", "Le calendrier ne laisse aucun répit à l'équipe."],
+  ["Janvier difficile...", "Les blessures et la fatigue s'installent dans l'effectif."],
+  ["La concurrence s'intensifie...", "Chaque équipe court après sa place en playoffs."],
+  ["L'équipe cherche son rythme...", "Le coach ajuste ses rotations en cours de route."],
+];
+const SIM_MESSAGES_EN = [
+  ["The season is in full swing...", "Your team grinds through a tough road stretch."],
+  ["A packed December...", "The schedule gives the roster no rest."],
+  ["A tough January...", "Injuries and fatigue are setting in."],
+  ["The competition heats up...", "Every team is battling for a playoff spot."],
+  ["The team is finding its rhythm...", "The coach keeps adjusting his rotations."],
+];
+function showSimInterstitial(phase, onDone){
+  const msgs = lang==='fr' ? SIM_MESSAGES_FR : SIM_MESSAGES_EN;
+  const m = msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('sim-icon').textContent = phase==='pre-match' ? '🏃' : '📊';
+  document.getElementById('sim-title').textContent = m[0];
+  document.getElementById('sim-subtitle').textContent = m[1];
+  document.getElementById('sim-eyebrow').textContent = lang==='fr'
+    ? `Bilan : ${player.seasonRecord.wins}V - ${player.seasonRecord.losses}D`
+    : `Record: ${player.seasonRecord.wins}W - ${player.seasonRecord.losses}L`;
+  showScreen('screen-sim');
+  setTimeout(onDone, 1800);
+}
+
+function startImportantMatch(kind, roundOrIndex){
+  const base = nbaBase();
+  matchState = { kind, roundOrIndex, yourScore:base, oppScore:base + Math.floor(Math.random()*6)-3, stage:0, maxStages:3, opponent: pickOpponentName(kind==='playoff' ? roundOrIndex : null), usedIdx: new Set() };
+  showMatchIntroScreen();
+}
+function showMatchIntroScreen(){
+  const eyebrow = document.getElementById('match-intro-eyebrow');
+  const title = document.getElementById('match-intro-title');
+  const sub = document.getElementById('match-intro-sub');
+  title.textContent = `${player.team} — ${matchState.opponent}`;
+  if(matchState.kind==='season'){
+    eyebrow.textContent = lang==='fr' ? 'Match important' : 'Big game';
+    sub.textContent = lang==='fr'
+      ? `Avant ce match, ton équipe affiche ${player.seasonRecord.wins} victoires - ${player.seasonRecord.losses} défaites. Ce match compte double dans l'esprit du vestiaire.`
+      : `Before this game, your team is ${player.seasonRecord.wins}-${player.seasonRecord.losses}. This one matters to the locker room.`;
+  } else {
+    eyebrow.textContent = L(ROUND_NAMES[matchState.roundOrIndex-1]);
+    sub.textContent = lang==='fr'
+      ? `La qualification se joue sur ce match. Chaque décision compte.`
+      : `Qualification is on the line in this game. Every decision matters.`;
+  }
+  showScreen('screen-match-intro');
+}
+function beginMatchStages(){
+  matchState.stage = 0;
+  matchState.yourScore = 0;
+  matchState.oppScore = 0;
+  playMatchStage();
+}
+function updateScoreboardUI(){
+  const stageLabels = lang==='fr' ? ['3e QT','4e QT','Money time'] : ['3rd QT','4th QT','Clutch'];
+  const stageLabel = matchState ? (stageLabels[matchState.stage] || 'OT') : '';
+  const html = matchState ? `
+    <div class="ms-team"><span>${player.team}</span><b>${matchState.yourScore}</b></div>
+    <div class="ms-mid">${stageLabel}</div>
+    <div class="ms-team"><span>${matchState.opponent}</span><b>${matchState.oppScore}</b></div>
+  ` : '';
+  ['match-scoreboard-dilemma','match-scoreboard-effect'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML = html;
+    el.style.display = matchState ? 'flex' : 'none';
+  });
+}
+function playMatchStage(){
+  let pool = MATCH_MOMENTS.map((m,i)=>i).filter(i=>!matchState.usedIdx.has(i));
+  if(pool.length===0){ matchState.usedIdx = new Set(); pool = MATCH_MOMENTS.map((m,i)=>i); }
+  const idx = pool[Math.floor(Math.random()*pool.length)];
+  matchState.usedIdx.add(idx);
+  const ev = MATCH_MOMENTS[idx];
+
+  document.getElementById('dilemma-hud').innerHTML = hudHtml();
+  updateScoreboardUI();
+  document.getElementById('dilemma-tag').textContent = lang==='fr' ? 'Action de jeu' : 'Game action';
+  document.getElementById('dilemma-title').textContent = L(ev.title);
+  document.getElementById('dilemma-text').textContent = L(ev.text);
+  const wrap = document.getElementById('dilemma-choices');
+  wrap.innerHTML = '';
+  ev.choices.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = `<b>${L(c.label)}</b>`;
+    div.onclick = ()=> resolveMatchChoice(c);
+    wrap.appendChild(div);
+  });
+  showScreen('screen-dilemma');
+}
+function resolveMatchChoice(choice){
+  const success = Math.random() < choice.chance;
+  const out = success ? choice.success : choice.fail;
+  matchState.yourScore += out.you;
+  matchState.oppScore += out.opp;
+  applyEffect(out.effect || {});
+  const gained = Object.entries(out.effect||{}).filter(([k,v])=>v!==0).map(([k,v])=>({key:k, val:v}));
+  const sum = gained.reduce((s,g)=>s+g.val,0);
+  updateScoreboardUI();
+  renderEffectScreen(gained, sum, success, {chance:choice.chance});
+}
+function pickFlavor(arr, opponent){
+  const raw = arr[Math.floor(Math.random()*arr.length)];
+  return raw.replace(/\{team\}/g, player.team).replace(/\{opp\}/g, opponent||'');
+}
+function finishMatch(){
+  let win = matchState.yourScore > matchState.oppScore;
+  if(matchState.yourScore === matchState.oppScore){
+    win = Math.random() < 0.5;
+    if(win) matchState.yourScore++; else matchState.oppScore++;
+  }
+  const kind = matchState.kind;
+  const roundOrIndex = matchState.roundOrIndex;
+  const finalYour = matchState.yourScore, finalOpp = matchState.oppScore, opponent = matchState.opponent;
+  matchState = null;
+  updateScoreboardUI();
+
+  if(kind==='season'){
+    if(win) player.seasonRecord.wins++; else player.seasonRecord.losses++;
+    const flav = pickFlavor(L(win?MATCH_FLAVORS.win:MATCH_FLAVORS.loss), opponent);
+    const recordTxt = lang==='fr' ? `Bilan : ${player.seasonRecord.wins}-${player.seasonRecord.losses}.` : `Record: ${player.seasonRecord.wins}-${player.seasonRecord.losses}.`;
+    showResultScreen({
+      icon: win ? '🏀' : '📉',
+      eyebrow: lang==='fr' ? 'Résultat du match' : 'Game result',
+      title: `${finalYour} - ${finalOpp}`,
+      text: `${flav} ${recordTxt}`,
+      onContinue: continueSeasonAfterMatch,
+    });
+  } else {
+    if(win && roundOrIndex<4){
+      playoffLog.nextRound = roundOrIndex+1;
+      showResultScreen({
+        icon:'✅', eyebrow:L(ROUND_NAMES[roundOrIndex-1]),
+        title: lang==='fr'?'Qualifié pour la suite !':'Advanced to the next round!',
+        text: pickFlavor(L(PLAYOFF_FLAVORS.advance).map(s=>s.replace('{team}', lang==='fr'?'ton équipe':'your team')), opponent),
+        onContinue: afterPlayoffMatchResult,
+      });
+    } else if(win && roundOrIndex===4){
+      playoffLog.champion = true; playoffLog.roundReached = 4;
+      showResultScreen({
+        icon:'🏆', eyebrow:L(ROUND_NAMES[3]),
+        title: lang==='fr'?'CHAMPIONS NBA !':'NBA CHAMPIONS!',
+        text: pickFlavor(L(PLAYOFF_FLAVORS.champion).map(s=>s.replace('{team}', lang==='fr'?'ton équipe':'your team')), opponent),
+        onContinue: afterPlayoffMatchResult,
+      });
+      launchConfetti(90);
+    } else {
+      playoffLog.roundReached = roundOrIndex;
+      showResultScreen({
+        icon:'❌', eyebrow:L(ROUND_NAMES[roundOrIndex-1]),
+        title: lang==='fr'?'Élimination':'Eliminated',
+        text: pickFlavor(L(PLAYOFF_FLAVORS.eliminated).map(s=>s.replace('{team}', lang==='fr'?'ton équipe':'your team')), opponent),
+        onContinue: afterPlayoffMatchResult,
+      });
+    }
+  }
+}
+function afterPlayoffMatchResult(){
+  if(playoffLog.nextRound){
+    const nr = playoffLog.nextRound;
+    playoffLog.nextRound = null;
+    startImportantMatch('playoff', nr);
+  } else {
+    finalizeSeasonRecord({roundReached: playoffLog.roundReached, champion: !!playoffLog.champion});
+  }
+}
+
+let _resultContinue = null;
+function showResultScreen(cfg){
+  document.getElementById('pr-icon').textContent = cfg.icon;
+  document.getElementById('pr-eyebrow').textContent = cfg.eyebrow;
+  document.getElementById('pr-title').textContent = cfg.title;
+  document.getElementById('pr-text').textContent = cfg.text;
+  _resultContinue = cfg.onContinue;
+  showScreen('screen-playoff-result');
+}
+function continueFromResult(){
+  const fn = _resultContinue;
+  _resultContinue = null;
+  if(fn) fn();
+}
+
+/* ===================== SEASON SIMULATION ===================== */
+function ageFactor(age){
+  if(age<=20) return 0.72 + (age-18)*0.06;
+  if(age<=27) return 0.9 + (age-20)*0.014;
+  if(age<=33) return 1.0;
+  if(age<=38) return 1.0 - (age-33)*0.05;
+  return Math.max(0.35, 0.75 - (age-38)*0.08);
+}
+function getPositionMult(){
+  const pos = POSITIONS.find(p=>p.id===player.positionId);
+  return pos ? pos.mult : {ppg:1, apg:1, bpg:1};
+}
+
+let pendingSeasonData = null;
+
+function simulateSeasonAndShowSummary(){
+  const af = ageFactor(player.age);
+  const moraleMod = 0.85 + (player.morale/100)*0.3;
+  const mult = getPositionMult();
+  const rand = ()=> 0.9 + Math.random()*0.2;
+
+  const ppg = Math.max(1, (player.attrs.scoring/100)*30 * af * moraleMod * rand() * mult.ppg);
+  const apg = Math.max(0, (player.attrs.playmaking/100)*11 * af * moraleMod * rand() * mult.apg);
+  const bpg = Math.max(0, (player.attrs.defense/100)*3.2 * af * moraleMod * rand() * mult.bpg);
+
+  const ratingRaw = (ppg/28)*4 + (apg/10)*2.5 + (bpg/3)*1.5 + (player.morale/100)*2;
+  const rating = clamp(Math.round(ratingRaw*10)/10, 1, 10);
+
+  const trophies = [];
+  const isRookie = player.age===18;
+  if(rating>=9 && Math.random()<0.5) trophies.push({name:{fr:"MVP de la saison",en:"Season MVP"}, ic:"👑", desc:{fr:"Meilleur joueur de la ligue",en:"Best player in the league"}});
+  if(rating>=7.5 && Math.random()<0.6) trophies.push({name:{fr:"All-Star",en:"All-Star"}, ic:"⭐", desc:{fr:"Sélectionné au All-Star Game",en:"Selected to the All-Star Game"}});
+  if(isRookie && rating>=6.5 && Math.random()<0.5) trophies.push({name:{fr:"Rookie de l'année",en:"Rookie of the Year"}, ic:"🌱", desc:{fr:"Meilleur premier-année de la ligue",en:"Best first-year player in the league"}});
+  if(ppg>=27 && Math.random()<0.35) trophies.push({name:{fr:"Meilleur marqueur",en:"Scoring Champion"}, ic:"🎯", desc:{fr:`${ppg.toFixed(1)} points par match`,en:`${ppg.toFixed(1)} points per game`}});
+  if(bpg>=2.4 && Math.random()<0.3) trophies.push({name:{fr:"Défenseur de l'année",en:"Defensive Player of the Year"}, ic:"🛡️", desc:{fr:"Meilleure défense individuelle de la ligue",en:"Best individual defense in the league"}});
+  if(apg>=8.5 && Math.random()<0.3) trophies.push({name:{fr:"Meilleur passeur",en:"Assists Leader"}, ic:"🎁", desc:{fr:`${apg.toFixed(1)} passes décisives par match`,en:`${apg.toFixed(1)} assists per game`}});
+
+  const gamesPlayed = clamp(82 - Math.round(player.injuryRisk/3 * Math.random()*2), 20, 82);
+
+  pendingSeasonData = {ppg, apg, bpg, rating, trophies, gamesPlayed, tier: rating>=8.5?'elite': rating>=7?'good': rating>=5?'average':'poor'};
+
+  // Commit running career totals + base individual trophies exactly once per season.
+  player.careerStats.totalPoints += Math.round(ppg*gamesPlayed);
+  player.careerStats.totalAssists += Math.round(apg*gamesPlayed);
+  player.careerStats.totalBlocks += Math.round(bpg*gamesPlayed);
+  player.careerStats.ratingSum += rating;
+  player.careerStats.gamesPlayedSeasons += 1;
+  trophies.forEach(tr=> player.careerStats.trophies.push({...tr, age:player.age, season:seasonLabel(player.age)}));
+  checkBadgesDuringSeason(trophies);
+
+  const winsN = player.seasonRecord ? player.seasonRecord.wins : 10;
+  const lossesN = player.seasonRecord ? player.seasonRecord.losses : 10;
+  const winPct = winsN / Math.max(1, winsN+lossesN);
+  seasonQualifiesForPlayoffs = Math.random() < clamp((rating/10)*0.35 + winPct*0.5 + player.popularity/500, 0.06, 0.94);
+  playoffLog = {};
+  playoffRound = 1;
+
+  renderSeasonSummaryScreen();
+}
+
+function renderSeasonSummaryScreen(){
+  const d = pendingSeasonData;
+  const textArr = L(SEASON_TEXTS[d.tier]);
+  const text = textArr[Math.floor(Math.random()*textArr.length)];
+
+  document.getElementById('season-summary-title').textContent = `${lang==='fr'?'Saison':'Season'} ${seasonLabel(player.age)} — ${player.age} ${lang==='fr'?'ans':'yo'}`;
+  document.getElementById('ss-rating').textContent = d.rating.toFixed(1);
+  document.getElementById('ss-ppg').textContent = d.ppg.toFixed(1);
+  document.getElementById('ss-apg').textContent = d.apg.toFixed(1);
+  document.getElementById('ss-bpg').textContent = d.bpg.toFixed(1);
+  document.getElementById('ss-summary-text').textContent = `"${text}"`;
+  if(player.seasonRecord){
+    document.getElementById('ss-record').textContent = lang==='fr'
+      ? `Bilan d'équipe : ${player.seasonRecord.wins} victoires - ${player.seasonRecord.losses} défaites`
+      : `Team record: ${player.seasonRecord.wins} wins - ${player.seasonRecord.losses} losses`;
+  }
+
+  document.getElementById('ss-playoff-wrap').style.display = 'none';
+
+  const trophyWrap = document.getElementById('ss-trophies');
+  const trophyTitle = document.getElementById('ss-trophies-wrap');
+  trophyWrap.innerHTML='';
+  if(d.trophies.length===0){
+    trophyTitle.style.display='none';
+  } else {
+    trophyTitle.style.display='block';
+    d.trophies.forEach(tr=>{
+      const div = document.createElement('div');
+      div.className='trophy-item';
+      div.innerHTML = `<span class="ic">${tr.ic}</span><div><b>${L(tr.name)}</b><br><span>${L(tr.desc)}</span></div>`;
+      trophyWrap.appendChild(div);
+    });
+  }
+
+  const nextLabel = seasonQualifiesForPlayoffs ? (lang==='fr'?'Voir les Playoffs':'See the Playoffs') : (lang==='fr'?'Continuer':'Continue');
+  document.getElementById('ss-next-btn').textContent = nextLabel;
+  saveGame();
+  showScreen('screen-season-summary');
+}
+
+function seasonLabel(age){ return `${age-18+1}`; }
+
+function afterSeasonSummary(){
+  if(seasonQualifiesForPlayoffs){
+    startImportantMatch('playoff', 1);
+    return;
+  }
+  finalizeSeasonRecord(null);
+}
+
+/* Called exactly once per season, after the playoff outcome (or lack thereof) is known. */
+function finalizeSeasonRecord(playoffInfo){
+  const d = pendingSeasonData;
+  if(playoffInfo && playoffInfo.champion){
+    player.careerStats.trophies.push({name:{fr:"Champion NBA",en:"NBA Champion"}, ic:"🏆", desc:{fr:`Titre remporté avec les ${player.team}`,en:`Title won with the ${player.team}`}, age:player.age, season:seasonLabel(player.age)});
+    if(d.rating>=7.5 && Math.random()<0.5){ player.careerStats.trophies.push({name:{fr:"Finals MVP",en:"Finals MVP"}, ic:"💎", desc:{fr:"Meilleur joueur des finales",en:"Best player of the finals"}, age:player.age, season:seasonLabel(player.age)}); }
+  }
+  player.seasonsHistory.push({age:player.age, ppg:d.ppg, apg:d.apg, bpg:d.bpg, rating:d.rating, trophies:d.trophies, team:player.team, playoff: playoffInfo});
+  proceedToNextGameStep();
+}
+
+function proceedToNextGameStep(){
+  if(player.age >= 42){ showCareerEnd(); return; }
+  if(player.age >= 35){ showRetirementChoice(); return; }
+  maybeShowTeamTransfer();
+}
+
+/* ===================== RETIREMENT (35+) ===================== */
+function showRetirementChoice(){ saveGame(); showScreen('screen-retirement'); }
+function chooseContinueCareer(){ maybeShowTeamTransfer(); }
+function chooseRetireNow(){ showCareerEnd(); }
+
+/* ===================== TEAM TRANSFERS (every 3-4 seasons) ===================== */
+function playerStrengthTag(){
+  const a = player.attrs;
+  const avg = (a.scoring+a.playmaking+a.defense+a.athleticism)/4;
+  if(avg>=68) return 'contender';
+  if(avg<=48) return 'rebuild';
+  return 'mixed';
+}
+function maybeShowTeamTransfer(){
+  player.seasonsSinceTransferCheck = (player.seasonsSinceTransferCheck||0)+1;
+  if(!player.nextTransferCheckIn) player.nextTransferCheckIn = 3+Math.floor(Math.random()*2);
+  if(player.seasonsSinceTransferCheck >= player.nextTransferCheckIn){
+    player.seasonsSinceTransferCheck = 0;
+    player.nextTransferCheckIn = 3+Math.floor(Math.random()*2);
+    showTeamTransferScreen();
+  } else {
+    advanceToNextSeason();
+  }
+}
+function teamOptionHtml(name, isCurrent){
+  const colors = TEAM_COLORS[name] || ['#888888','#555555'];
+  const dots = `<span class="team-dot" style="background:${colors[0]}"></span><span class="team-dot" style="background:${colors[1]}"></span>`;
+  return `<b>${dots} ${name}</b><span>${isCurrent ? t('transfer_stay_sub') : t('transfer_join_sub')}</span>`;
+}
+function showTeamTransferScreen(){
+  const strength = playerStrengthTag();
+  let pool = TEAMS.filter(tm=>tm.name!==player.team && (strength==='mixed' ? true : tm.tags.includes(strength)));
+  if(pool.length<3) pool = TEAMS.filter(tm=>tm.name!==player.team);
+  const proposed = shuffle([...pool]).slice(0,3);
+
+  const wrap = document.getElementById('transfer-choices');
+  wrap.innerHTML = '';
+  const stayDiv = document.createElement('div');
+  stayDiv.className='choice';
+  stayDiv.innerHTML = teamOptionHtml(player.team, true);
+  stayDiv.onclick = ()=>{ advanceToNextSeason(); };
+  wrap.appendChild(stayDiv);
+  proposed.forEach(tm=>{
+    const div = document.createElement('div');
+    div.className='choice';
+    div.innerHTML = teamOptionHtml(tm.name, false);
+    div.onclick = ()=>{ player.team = tm.name; advanceToNextSeason(); };
+    wrap.appendChild(div);
+  });
+  showScreen('screen-team-transfer');
+}
+
+function advanceToNextSeason(){
+  player.age += 1;
+  saveGame();
+  renderDilemmaScreenForNewSeason();
+}
+
+
+/* ===================== CAREER END ===================== */
+function showCareerEnd(){
+  const cs = player.careerStats;
+  const avgRating = cs.gamesPlayedSeasons ? (cs.ratingSum/cs.gamesPlayedSeasons) : 0;
+  const champCount = cs.trophies.filter(t=>L(t.name)===L({fr:"Champion NBA",en:"NBA Champion"})).length;
+  const mvpCount = cs.trophies.filter(t=>L(t.name)===L({fr:"MVP de la saison",en:"Season MVP"})).length;
+
+  const peak = [...player.seasonsHistory].sort((a,b)=>b.rating-a.rating)[0];
+  const teamCounts = {};
+  player.seasonsHistory.forEach(s=>{ teamCounts[s.team]=(teamCounts[s.team]||0)+1; });
+  const mainTeam = Object.entries(teamCounts).sort((a,b)=>b[1]-a[1])[0][0];
+
+  let tone;
+  if(cs.trophies.length>=10 || champCount>=3 || mvpCount>=2) tone='hof';
+  else if(avgRating>=7) tone='great';
+  else if(avgRating>=5) tone='honest';
+  else tone='rough';
+
+  const toneText = {
+    hof:{fr:`${player.name} entre au Hall of Fame. Une carrière légendaire principalement passée chez les ${mainTeam}, marquée par ${champCount} titre(s) et ${mvpCount} MVP.`, en:`${player.name} enters the Hall of Fame. A legendary career spent mostly with the ${mainTeam}, marked by ${champCount} title(s) and ${mvpCount} MVP(s).`},
+    great:{fr:`${player.name} referme une belle carrière chez les ${mainTeam}, reconnue comme l'une des plus solides de sa génération.`, en:`${player.name} closes out a fine career with the ${mainTeam}, recognized as one of the most solid of his generation.`},
+    honest:{fr:`${player.name} termine un parcours honnête passé notamment chez les ${mainTeam}, fait de hauts et de bas mais toujours digne.`, en:`${player.name} finishes an honest career, largely with the ${mainTeam}, full of ups and downs but always respectable.`},
+    rough:{fr:`${player.name} quitte les parquets discrètement après une carrière semée d'embûches chez les ${mainTeam}.`, en:`${player.name} leaves the court quietly after a career full of obstacles with the ${mainTeam}.`},
+  };
+  let narrative = toneText[tone][lang];
+  if(peak){
+    narrative += lang==='fr'
+      ? ` Le sommet de sa carrière ? La saison à ${peak.age} ans, avec ${peak.ppg.toFixed(1)} points, ${peak.apg.toFixed(1)} passes et ${peak.bpg.toFixed(1)} contres de moyenne, notée ${peak.rating.toFixed(1)}/10.`
+      : ` The peak of his career? The season at age ${peak.age}, averaging ${peak.ppg.toFixed(1)} points, ${peak.apg.toFixed(1)} assists and ${peak.bpg.toFixed(1)} blocks, rated ${peak.rating.toFixed(1)}/10.`;
+  }
+  if(player.age < 42){
+    narrative += lang==='fr'
+      ? ` Il choisit de raccrocher les baskets à ${player.age} ans, sur ses propres termes.`
+      : ` He chooses to hang up his sneakers at age ${player.age}, on his own terms.`;
+  }
+
+  document.getElementById('end-title').textContent = t('end_eyebrow');
+  document.getElementById('end-narrative').textContent = `"${narrative}"`;
+  document.getElementById('end-total-points').textContent = cs.totalPoints.toLocaleString(lang==='fr'?'fr-FR':'en-US');
+  document.getElementById('end-seasons').textContent = cs.gamesPlayedSeasons;
+  document.getElementById('end-avg-rating').textContent = avgRating.toFixed(1);
+  document.getElementById('end-trophy-count').textContent = cs.trophies.length;
+
+  const wrap = document.getElementById('end-trophies');
+  wrap.innerHTML='';
+  if(cs.trophies.length===0){
+    wrap.innerHTML = `<p>${lang==='fr'?"Aucun trophée individuel ou collectif remporté durant cette carrière.":"No individual or team trophy won during this career."}</p>`;
+  } else {
+    const grouped = {};
+    cs.trophies.forEach(tr=>{ const key=L(tr.name); grouped[key] = grouped[key] || {ic:tr.ic, count:0}; grouped[key].count++; });
+    Object.entries(grouped).forEach(([name,info])=>{
+      const div = document.createElement('div');
+      div.className='trophy-item';
+      div.innerHTML = `<span class="ic">${info.ic}</span><div><b>${name}</b><br><span>${info.count}x ${lang==='fr'?'en carrière':'in career'}</span></div>`;
+      wrap.appendChild(div);
+    });
+  }
+
+  window._careerShareData = {
+    name: player.name, points: cs.totalPoints, seasons: cs.gamesPlayedSeasons,
+    rating: avgRating.toFixed(1), trophies: cs.trophies.length, team: mainTeam, champs: champCount, mvps: mvpCount, lang
+  };
+
+  clearSlot(_currentSlot);
+  updateLifetimeStats();
+  checkBadgesEndOfCareer();
+  if(isDailyMode){ showDailyScoreScreen(); } else { showScreen('screen-career-end'); }
+}
+
+/* ===================== SHARE AS IMAGE ===================== */
+function openShareModal(){ generateAndShareImage(); }
+function closeShareModal(){}
+function shareTo(){}
+
+async function generateAndShareImage(){
+  const d = window._careerShareData;
+  if(!d) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = 720; canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#101318';
+  ctx.fillRect(0,0,720,1080);
+
+  // Gradient top
+  const grd = ctx.createLinearGradient(0,0,0,420);
+  grd.addColorStop(0,'rgba(255,94,14,0.35)'); grd.addColorStop(1,'rgba(16,19,24,0)');
+  ctx.fillStyle=grd; ctx.fillRect(0,0,720,1080);
+
+  // Court grid lines
+  ctx.strokeStyle='rgba(255,94,14,0.055)'; ctx.lineWidth=1;
+  for(let x=0;x<720;x+=38){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1080);ctx.stroke();}
+  for(let y=0;y<1080;y+=38){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(720,y);ctx.stroke();}
+
+  // Ball
+  const cx=360,cy=145,r=60;
+  const bGrd=ctx.createRadialGradient(cx-22,cy-20,6,cx,cy,r);
+  bGrd.addColorStop(0,'#ff9248');bGrd.addColorStop(0.6,'#ff5e0e');bGrd.addColorStop(1,'#b8420a');
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=bGrd;ctx.fill();
+  ctx.strokeStyle='#6e2703';ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(cx,cy,r,r*0.3,0,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.lineTo(cx+r,cy);ctx.stroke();
+
+  // Brand
+  ctx.textAlign='center';
+  ctx.fillStyle='#ff9248';ctx.font='bold 26px Arial,sans-serif';
+  ctx.fillText('HOOP LEGEND',360,238);
+
+  // Player name
+  ctx.fillStyle='#f5f2ec';ctx.font='bold 40px Arial,sans-serif';
+  ctx.fillText(d.name,360,294);
+
+  // Team
+  ctx.fillStyle='#98a1ab';ctx.font='20px Arial,sans-serif';
+  ctx.fillText(d.team,360,328);
+
+  // Divider
+  ctx.strokeStyle='rgba(255,94,14,0.4)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(80,360);ctx.lineTo(640,360);ctx.stroke();
+
+  // Stat boxes
+  const isEn = d.lang==='en';
+  const stats=[
+    {val:Number(d.points).toLocaleString(), label:isEn?'Career points':'Points carrière'},
+    {val:d.rating+'/10',label:isEn?'Avg rating':'Note moyenne'},
+    {val:String(d.champs),label:isEn?'Title(s)':'Titre(s)'},
+    {val:String(d.mvps),label:'MVP(s)'},
+    {val:String(d.trophies),label:isEn?'Trophies':'Trophées'},
+    {val:String(d.seasons),label:isEn?'Seasons':'Saisons'},
+  ];
+  const cols=3,bW=192,bH=112,bPad=16,sX=42,sY=388;
+  stats.forEach((s,i)=>{
+    const col=i%cols,row=Math.floor(i/cols);
+    const bx=sX+col*(bW+bPad),by=sY+row*(bH+bPad);
+    ctx.fillStyle='rgba(22,27,33,0.85)';
+    roundRectFill(ctx,bx,by,bW,bH,14);
+    ctx.strokeStyle='rgba(39,47,56,0.9)';ctx.lineWidth=1;
+    roundRectStroke(ctx,bx,by,bW,bH,14);
+    ctx.fillStyle='#ff9248';ctx.font='bold 30px Arial,sans-serif';ctx.textAlign='center';
+    ctx.fillText(s.val,bx+bW/2,by+56);
+    ctx.fillStyle='#98a1ab';ctx.font='13px Arial,sans-serif';
+    ctx.fillText(s.label.toUpperCase(),bx+bW/2,by+82);
+  });
+
+  // Career level text
+  const tone=d.champs>=3||d.mvps>=2?'🏆 '+(isEn?'NBA Legend!':'Légende NBA !'):
+    d.champs>=1?'🏆 '+(isEn?'NBA Champion!':'Champion NBA !'):
+    d.rating>=7?'⭐ '+(isEn?'Great career':'Grande carrière'):
+    '🏀 '+(isEn?'Career played':'Carrière jouée');
+  ctx.fillStyle='#ffd166';ctx.font='bold 28px Arial,sans-serif';ctx.textAlign='center';
+  ctx.fillText(tone,360,765);
+
+  // CTA
+  ctx.fillStyle='#f5f2ec';ctx.font='17px Arial,sans-serif';
+  ctx.fillText(isEn?'Create your legend on HOOP LEGEND 🏀':'Crée ta légende sur HOOP LEGEND 🏀',360,808);
+  const site=window.location.hostname||'hooplegend.vercel.app';
+  ctx.fillStyle='#98a1ab';ctx.font='13px Arial,sans-serif';
+  ctx.fillText(site,360,834);
+
+  // Bottom gradient
+  const bGrd2=ctx.createLinearGradient(0,900,0,1080);
+  bGrd2.addColorStop(0,'rgba(16,19,24,0)');bGrd2.addColorStop(1,'rgba(255,94,14,0.18)');
+  ctx.fillStyle=bGrd2;ctx.fillRect(0,900,720,180);
+
+  canvas.toBlob(async(blob)=>{
+    const file=new File([blob],'hoop-legend-career.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:'HOOP LEGEND',text:isEn?'My NBA career on HOOP LEGEND!':'Ma carrière NBA sur HOOP LEGEND!'}); return; }catch(e){}
+    }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='hoop-legend-career.png';a.click();
+    URL.revokeObjectURL(a.href);
+    alert(isEn?'Image downloaded — share it on your socials 🏀':'Image téléchargée — partage-la sur tes réseaux 🏀');
+  },'image/png');
+}
+
+function roundRectFill(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill();
+}
+function roundRectStroke(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.stroke();
+}
+
+
+
+/* ===================== FIREBASE CONFIG ===================== */
+// ─────────────────────────────────────────────────────────────
+// LEADERBOARD SETUP (free, no credit card):
+// 1. Go to console.firebase.google.com → New project
+// 2. Build → Realtime Database → Create database (test mode)
+// 3. Copy the URL shown and paste it below (replace the placeholder)
+// 4. In Firebase: Rules tab → paste: { "rules":{".read":true,".write":true} } → Publish
+// ─────────────────────────────────────────────────────────────
+const FIREBASE_URL = 'https://YOUR-PROJECT-default-rtdb.firebaseio.com';
+const FIREBASE_READY = FIREBASE_URL.indexOf('YOUR-PROJECT') === -1;
+
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+async function firebaseGet(path){
+  if(!FIREBASE_READY) return null;
+  try{
+    const r = await fetch(`${FIREBASE_URL}/${path}.json`);
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+async function firebasePush(path, data){
+  if(!FIREBASE_READY) return null;
+  try{
+    const r = await fetch(`${FIREBASE_URL}/${path}.json`, {method:'POST', body:JSON.stringify(data)});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+/* ===================== DAILY SCORING ===================== */
+function calculateDailyScore(){
+  const cs = player.careerStats;
+  const avgRating = cs.gamesPlayedSeasons ? cs.ratingSum/cs.gamesPlayedSeasons : 0;
+  const champCount = cs.trophies.filter(t=>t.name&&t.name.fr==='Champion NBA').length;
+  const mvpCount = cs.trophies.filter(t=>t.name&&t.name.fr==='MVP de la saison').length;
+  const allStarCount = cs.trophies.filter(t=>t.name&&t.name.fr==='All-Star').length;
+  const finMvp = cs.trophies.filter(t=>t.name&&t.name.fr==='Finals MVP').length;
+  return Math.round(
+    (avgRating * 160) +
+    (champCount * 700) +
+    (finMvp * 350) +
+    (mvpCount * 450) +
+    (allStarCount * 80) +
+    (cs.totalPoints / 180) +
+    (cs.gamesPlayedSeasons * 8)
+  );
+}
+
+function showDailyScoreScreen(){
+  const score = calculateDailyScore();
+  window._dailyScore = score;
+  document.getElementById('daily-score-pts').textContent = score.toLocaleString(lang==='fr'?'fr-FR':'en-US');
+  const cs = player.careerStats;
+  const champCount = cs.trophies.filter(t=>t.name&&t.name.fr==='Champion NBA').length;
+  const detail = document.getElementById('daily-score-detail');
+  detail.innerHTML = `<p style="font-size:13px; color:var(--sub);">
+    ${player.name} · ${player.team}<br>
+    ${cs.totalPoints.toLocaleString(lang==='fr'?'fr-FR':'en-US')} ${lang==='fr'?'points':'points'} · 
+    ${champCount} ${lang==='fr'?'titre(s)':'title(s)'} · 
+    ${(cs.ratingSum/Math.max(1,cs.gamesPlayedSeasons)).toFixed(1)}/10
+  </p>`;
+  loadTodayRankHint(score);
+  showScreen('screen-daily-score');
+}
+
+async function loadTodayRankHint(score){
+  const el = document.getElementById('daily-score-rank-text');
+  if(!FIREBASE_READY){ el.textContent = lang==='fr'?'Classement non disponible (configurez Firebase)':'Leaderboard unavailable (set up Firebase)'; return; }
+  const data = await firebaseGet(`leaderboard/${todayKey()}`);
+  if(!data){ el.textContent = lang==='fr'?'Premier score du jour !':'First score of the day!'; return; }
+  const scores = Object.values(data).map(d=>d.score||0).filter(s=>s>score);
+  const rank = scores.length+1;
+  el.textContent = lang==='fr' ? `Tu serais actuellement #${rank} du classement.` : `You'd currently be #${rank} on the leaderboard.`;
+}
+
+async function submitDailyScore(){
+  const name = document.getElementById('daily-name-input').value.trim() || (lang==='fr'?'Anonyme':'Anonymous');
+  const score = window._dailyScore||0;
+  const cs = player.careerStats;
+  const payload = {
+    name: name.slice(0,18),
+    score,
+    team: player.team,
+    rating: (cs.ratingSum/Math.max(1,cs.gamesPlayedSeasons)).toFixed(1),
+    champs: cs.trophies.filter(t=>t.name&&t.name.fr==='Champion NBA').length,
+    ts: Date.now(),
+    mine: true
+  };
+  window._myDailyName = name;
+  window._myDailyScore = score;
+  if(FIREBASE_READY) await firebasePush(`leaderboard/${todayKey()}`, payload);
+  earnBadge('first_daily');
+  await showLeaderboard();
+}
+
+async function showLeaderboard(){
+  showScreen('screen-leaderboard');
+  document.getElementById('lb-date-eyebrow').textContent = todayKey();
+  const list = document.getElementById('lb-list');
+  list.innerHTML = `<p style="color:var(--sub); font-size:13px; text-align:center;">${lang==='fr'?'Chargement...':'Loading...'}</p>`;
+  if(!FIREBASE_READY){
+    list.innerHTML = `<p style="color:var(--sub); font-size:13px; text-align:center;">${lang==='fr'?'Classement non disponible. Configurez Firebase pour activer cette fonctionnalité.':'Leaderboard unavailable. Set up Firebase to enable this feature.'}</p>`;
+    return;
+  }
+  const data = await firebaseGet(`leaderboard/${todayKey()}`);
+  if(!data){ list.innerHTML = `<p style="color:var(--sub); font-size:13px; text-align:center;">${lang==='fr'?'Aucun score encore.':'No scores yet.'}</p>`; return; }
+  const entries = Object.values(data).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,20);
+  list.innerHTML='';
+  entries.forEach((e,i)=>{
+    const isMine = e.name===window._myDailyName && e.score===window._myDailyScore;
+    const rank = i+1;
+    const rankClass = rank===1?'r1':rank===2?'r2':rank===3?'r3':'';
+    const div = document.createElement('div');
+    div.className = 'lb-row' + (isMine?' lb-mine':'');
+    div.innerHTML = `<div class="lb-rank ${rankClass}">${rank<=3?['🥇','🥈','🥉'][rank-1]:rank}</div>
+      <div class="lb-info"><b>${e.name||'?'}</b><span>${e.team||''} · ${e.rating||0}/10 · ${e.champs||0} ${lang==='fr'?'titre(s)':'title(s)'}</span></div>
+      <div class="lb-score">${(e.score||0).toLocaleString(lang==='fr'?'fr-FR':'en-US')}</div>`;
+    list.appendChild(div);
+  });
+  // Check top3 badge
+  const myRank = entries.findIndex(e=>e.name===window._myDailyName && e.score===window._myDailyScore)+1;
+  if(myRank>=1 && myRank<=3) earnBadge('daily_top3');
+}
+
+function checkDailyHint(){
+  const hint = document.getElementById('home-daily-lb-hint');
+  if(!hint) return;
+  const done = localStorage.getItem('hooplegend_daily_done_'+todayKey());
+  if(done) hint.textContent = lang==='fr'?'Défi terminé — voir ton score !':'Challenge done — see your score!';
+}
+
+/* ===================== LIFETIME STATS ===================== */
+function loadLifetime(){
+  try{ return JSON.parse(localStorage.getItem('hooplegend_lifetime')||'{}'); }catch(e){ return {}; }
+}
+function saveLifetime(lt){ try{ localStorage.setItem('hooplegend_lifetime', JSON.stringify(lt)); }catch(e){} }
+function updateLifetimeStats(){
+  const lt = loadLifetime();
+  const cs = player.careerStats;
+  lt.totalPoints = (lt.totalPoints||0) + cs.totalPoints;
+  lt.careersCompleted = (lt.careersCompleted||0) + 1;
+  lt.titles = (lt.titles||0) + cs.trophies.filter(t=>t.name&&t.name.fr==='Champion NBA').length;
+  lt.mvps = (lt.mvps||0) + cs.trophies.filter(t=>t.name&&t.name.fr==='MVP de la saison').length;
+  if(isDailyMode) lt.dailyCount = (lt.dailyCount||0)+1;
+  // track teams played for
+  const teams = new Set(lt.teamsPlayed||[]);
+  player.seasonsHistory.forEach(s=>teams.add(s.team));
+  lt.teamsPlayed = [...teams];
+  // track max seasons in one team
+  const teamCounts={};
+  player.seasonsHistory.forEach(s=>{ teamCounts[s.team]=(teamCounts[s.team]||0)+1; });
+  const maxOneTeam = Math.max(0,...Object.values(teamCounts));
+  lt.maxSeasonsOneTeam = Math.max(lt.maxSeasonsOneTeam||0, maxOneTeam);
+  saveLifetime(lt);
+}
+function updateLifetimeDisplay(){
+  const lt = loadLifetime();
+  // Badge cabinet earned count
+  const earned = loadBadges();
+  const el = document.getElementById('badges-earned-count');
+  if(el) el.textContent = `${earned.size} / ${BADGE_DEFS.length} ${lang==='fr'?'badges débloqués':'badges unlocked'}`;
+}
+
+/* ===================== BADGES ===================== */
+const BADGE_DEFS = [
+  {id:"first_draft",    ic:"📜", name:{fr:"Nuit de Draft",en:"Draft Night"},       desc:{fr:"Être sélectionné pour la première fois.",en:"Get drafted for the first time."},   tier:"bronze"},
+  {id:"first_season",  ic:"🌱", name:{fr:"Premier pas",en:"First Steps"},          desc:{fr:"Terminer ta première saison NBA.",en:"Finish your first NBA season."},           tier:"bronze"},
+  {id:"first_allstar", ic:"⭐", name:{fr:"All-Star",en:"All-Star"},                desc:{fr:"Être sélectionné au All-Star Game.",en:"Get selected to the All-Star Game."},    tier:"bronze"},
+  {id:"pts_1000",      ic:"🎯", name:{fr:"1 000 pts",en:"1,000 Pts"},             desc:{fr:"1 000 points en carrière.",en:"1,000 career points."},                            tier:"bronze"},
+  {id:"first_daily",   ic:"📆", name:{fr:"Premier défi",en:"First Challenge"},     desc:{fr:"Compléter ton premier défi du jour.",en:"Complete your first daily challenge."}, tier:"bronze"},
+  {id:"age_25",        ic:"📅", name:{fr:"Vétéran",en:"Veteran"},                  desc:{fr:"Atteindre 25 ans en carrière.",en:"Reach age 25 in your career."},               tier:"bronze"},
+  {id:"french_player", ic:"🇫🇷", name:{fr:"Made in France",en:"Made in France"},   desc:{fr:"Démarrer depuis la France.",en:"Start a career from France."},                   tier:"bronze"},
+  {id:"rookie_year",   ic:"🌟", name:{fr:"Rookie de l'année",en:"Rookie of Year"}, desc:{fr:"Remporter le Rookie of the Year.",en:"Win Rookie of the Year."},                tier:"bronze"},
+  {id:"celtics_kid",   ic:"🍀", name:{fr:"Celtic Pride",en:"Celtic Pride"},        desc:{fr:"Rejoindre les Celtics.",en:"Join the Celtics."},                                 tier:"bronze"},
+  {id:"lakers_kid",    ic:"💜", name:{fr:"Laker Nation",en:"Laker Nation"},        desc:{fr:"Rejoindre les Lakers.",en:"Join the Lakers."},                                   tier:"bronze"},
+  {id:"warriors_kid",  ic:"💛", name:{fr:"Dub Nation",en:"Dub Nation"},            desc:{fr:"Rejoindre les Warriors.",en:"Join the Warriors."},                               tier:"bronze"},
+  {id:"heat_kid",      ic:"🌊", name:{fr:"Heat Culture",en:"Heat Culture"},        desc:{fr:"Rejoindre le Heat.",en:"Join the Heat."},                                        tier:"bronze"},
+  {id:"pts_10000",     ic:"🔥", name:{fr:"10 000 pts",en:"10,000 Pts"},           desc:{fr:"10 000 points en carrière.",en:"10,000 career points."},                          tier:"silver"},
+  {id:"first_title",   ic:"🏆", name:{fr:"Champion",en:"Champion"},               desc:{fr:"Remporter ton premier titre NBA.",en:"Win your first NBA title."},                tier:"silver"},
+  {id:"first_mvp",     ic:"👑", name:{fr:"Premier MVP",en:"First MVP"},            desc:{fr:"Remporter le MVP de la saison.",en:"Win the Season MVP."},                       tier:"silver"},
+  {id:"age_35",        ic:"🧓", name:{fr:"Senior",en:"Senior"},                    desc:{fr:"Atteindre 35 ans en carrière.",en:"Reach age 35 in your career."},               tier:"silver"},
+  {id:"career_2",      ic:"🔄", name:{fr:"Deuxième vie",en:"Second Life"},         desc:{fr:"Terminer 2 carrières.",en:"Complete 2 careers."},                                tier:"silver"},
+  {id:"rating_9",      ic:"💫", name:{fr:"Saison d'exception",en:"Stellar Season"},desc:{fr:"Saison notée 9+/10.",en:"Season rated 9+/10."},                                 tier:"silver"},
+  {id:"loyal",         ic:"❤️", name:{fr:"Fidèle",en:"Loyal"},                    desc:{fr:"10 saisons dans le même club.",en:"10 seasons with the same team."},             tier:"silver"},
+  {id:"traveler",      ic:"✈️", name:{fr:"Voyageur",en:"Journeyman"},              desc:{fr:"Jouer dans 4 franchises.",en:"Play for 4 franchises."},                          tier:"silver"},
+  {id:"daily_5",       ic:"🗓️", name:{fr:"Régulier",en:"Regular"},                desc:{fr:"5 défis du jour complétés.",en:"Complete 5 daily challenges."},                  tier:"silver"},
+  {id:"ppg_25",        ic:"🏹", name:{fr:"Scoreur pur",en:"Pure Scorer"},          desc:{fr:"25 pts/match de moyenne une saison.",en:"25+ ppg in a season."},                tier:"silver"},
+  {id:"pts_50000",     ic:"⚡", name:{fr:"50 000 pts",en:"50,000 Pts"},           desc:{fr:"50 000 points totaux (toutes carrières).",en:"50,000 total career pts."},         tier:"gold"},
+  {id:"full_career",   ic:"🎓", name:{fr:"Longévité",en:"Longevity"},              desc:{fr:"Terminer une carrière jusqu'à 42 ans.",en:"Complete a career to age 42."},       tier:"gold"},
+  {id:"triple_title",  ic:"💎", name:{fr:"Dynastique",en:"Dynasty"},              desc:{fr:"3 titres dans une même carrière.",en:"3 titles in a single career."},            tier:"gold"},
+  {id:"double_mvp",    ic:"👑", name:{fr:"Double MVP",en:"Double MVP"},            desc:{fr:"2 MVP dans la même carrière.",en:"2 MVPs in a single career."},                  tier:"gold"},
+  {id:"finals_mvp",    ic:"💍", name:{fr:"Finals MVP",en:"Finals MVP"},            desc:{fr:"Meilleur joueur des Finales.",en:"Win the Finals MVP award."},                   tier:"gold"},
+  {id:"career_5",      ic:"🌀", name:{fr:"Multi-légende",en:"Multi-Legend"},       desc:{fr:"Terminer 5 carrières.",en:"Complete 5 careers."},                               tier:"gold"},
+  {id:"daily_top3",    ic:"🥉", name:{fr:"Podium",en:"Podium"},                   desc:{fr:"Top 3 d'un défi du jour.",en:"Top 3 in a daily challenge."},                     tier:"gold"},
+  {id:"pts_100000",    ic:"🦅", name:{fr:"100 000 pts",en:"100,000 Pts"},         desc:{fr:"100 000 pts au total (toutes carrières).",en:"100,000 total pts (all careers)."}, tier:"legend"},
+  {id:"hall_of_fame",  ic:"🏛️", name:{fr:"Hall of Fame",en:"Hall of Fame"},       desc:{fr:"Terminer une carrière légendaire.",en:"Finish a legendary career."},             tier:"legend"},
+  {id:"perfect_50",    ic:"🃏", name:{fr:"Perfectionniste",en:"Perfectionist"},    desc:{fr:"50 saisons All-Star sur toutes tes carrières.",en:"50 All-Star seasons total."}, tier:"legend"},
+];
+
+const TIER_COLORS = {bronze:'#cd7f32', silver:'#b0b8c1', gold:'#ffd166', legend:'#e040fb'};
+
+function loadBadges(){
+  try{ return new Set(JSON.parse(localStorage.getItem('hooplegend_badges')||'[]')); }catch(e){ return new Set(); }
+}
+function saveBadges(set){ try{ localStorage.setItem('hooplegend_badges', JSON.stringify([...set])); }catch(e){} }
+
+function earnBadge(id){
+  const earned = loadBadges();
+  if(earned.has(id)) return;
+  earned.add(id);
+  saveBadges(earned);
+  const def = BADGE_DEFS.find(b=>b.id===id);
+  if(!def) return;
+  showBadgeToast(def);
+  renderBadgeGrid();
+}
+function showBadgeToast(def){
+  const existing = document.getElementById('badge-toast');
+  if(existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id='badge-toast';
+  toast.className='badge-earned-toast';
+  toast.innerHTML = `<span class="b-ic">${def.ic}</span><div><b>${lang==='fr'?'Badge débloqué !':'Badge unlocked!'}</b><span>${L(def.name)}</span></div>`;
+  document.getElementById('app').appendChild(toast);
+  setTimeout(()=>toast.remove(), 3200);
+}
+
+function renderBadgeGrid(){
+  const grid = document.getElementById('badge-grid');
+  if(!grid) return;
+  const earned = loadBadges();
+  grid.innerHTML='';
+  BADGE_DEFS.forEach(b=>{
+    const isEarned = earned.has(b.id);
+    const tile = document.createElement('div');
+    tile.className = `badge-tile tier-${b.tier} ${isEarned?'earned':'locked'}`;
+    tile.title = L(b.desc);
+    tile.innerHTML = `<div class="b-ic">${b.ic}</div><div class="b-name">${L(b.name)}</div><div class="b-tier" style="color:${TIER_COLORS[b.tier]}">${b.tier}</div>`;
+    grid.appendChild(tile);
+  });
+  updateLifetimeDisplay();
+}
+
+/* check badges during each season */
+function checkBadgesDuringSeason(trophies){
+  const cs = player.careerStats;
+  if(cs.totalPoints>=1000) earnBadge('pts_1000');
+  if(cs.totalPoints>=10000) earnBadge('pts_10000');
+  if(cs.gamesPlayedSeasons>=1) earnBadge('first_season');
+  if(player.age>=25) earnBadge('age_25');
+  if(player.age>=35) earnBadge('age_35');
+  trophies.forEach(tr=>{
+    if(tr.name&&tr.name.fr==='All-Star') earnBadge('first_allstar');
+    if(tr.name&&tr.name.fr==='MVP de la saison') earnBadge('first_mvp');
+    if(tr.name&&tr.name.fr==="Rookie de l'année") earnBadge('rookie_year');
+    if(tr.name&&tr.name.fr==='Finals MVP') earnBadge('finals_mvp');
+  });
+  const season = player.seasonsHistory[player.seasonsHistory.length-1];
+  if(season&&season.ppg>=25) earnBadge('ppg_25');
+  if(season&&season.rating>=9) earnBadge('rating_9');
+}
+
+/* check badges at career end */
+function checkBadgesEndOfCareer(){
+  const cs = player.careerStats;
+  const lt = loadLifetime();
+  const earned = loadBadges();
+  const champCount = cs.trophies.filter(t=>t.name&&t.name.fr==='Champion NBA').length;
+  const mvpCount = cs.trophies.filter(t=>t.name&&t.name.fr==='MVP de la saison').length;
+  const allStar = cs.trophies.filter(t=>t.name&&t.name.fr==='All-Star').length;
+  if(champCount>=1) earnBadge('first_title');
+  if(champCount>=3) earnBadge('triple_title');
+  if(mvpCount>=2) earnBadge('double_mvp');
+  if(player.age>=42) earnBadge('full_career');
+  // hall of fame
+  const avgRating = cs.gamesPlayedSeasons ? cs.ratingSum/cs.gamesPlayedSeasons : 0;
+  if(cs.trophies.length>=10 || champCount>=3 || mvpCount>=2) earnBadge('hall_of_fame');
+  // teams
+  const teamCounts={};
+  player.seasonsHistory.forEach(s=>{ teamCounts[s.team]=(teamCounts[s.team]||0)+1; });
+  const maxOneTeam = Math.max(0,...Object.values(teamCounts));
+  if(maxOneTeam>=10) earnBadge('loyal');
+  const uniqueTeams = Object.keys(teamCounts).length;
+  if(uniqueTeams>=4) earnBadge('traveler');
+  // specific teams
+  if(player.seasonsHistory.some(s=>s.team==='Celtics')) earnBadge('celtics_kid');
+  if(player.seasonsHistory.some(s=>s.team==='Lakers'))  earnBadge('lakers_kid');
+  if(player.seasonsHistory.some(s=>s.team==='Warriors')) earnBadge('warriors_kid');
+  if(player.seasonsHistory.some(s=>s.team==='Heat'))    earnBadge('heat_kid');
+  if(player.country==='France'||player.country==='France') earnBadge('french_player');
+  // lifetime (must read updated lt from storage)
+  const newLt = loadLifetime(); // already updated by updateLifetimeStats() called just before
+  if(newLt.totalPoints>=50000) earnBadge('pts_50000');
+  if(newLt.totalPoints>=100000) earnBadge('pts_100000');
+  if(newLt.careersCompleted>=2) earnBadge('career_2');
+  if(newLt.careersCompleted>=5) earnBadge('career_5');
+  if(newLt.dailyCount>=5) earnBadge('daily_5');
+  // allstar total
+  const totalAllStars = (loadLifetime().allStars||0) + allStar;
+  localStorage.setItem('hooplegend_lifetime', JSON.stringify({...newLt, allStars: totalAllStars}));
+  if(totalAllStars>=50) earnBadge('perfect_50');
+}
+
+/* badge check on draft night */
+function earnDraftBadge(){ earnBadge('first_draft'); if(player.country==='France') earnBadge('french_player'); }
+
+</script>
+</body>
+</html>
